@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "@studio-freight/lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -125,26 +124,6 @@ export default function ScrollPinSection() {
   const currentRef = useRef(0);
   const animatingRef = useRef(false);
   const entryGraceRef = useRef(false);
-
-  /* ─── Lenis ─── */
-  useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      wheelMultiplier: 1,
-    });
-    const onScroll = () => ScrollTrigger.update();
-    lenis.on("scroll", onScroll);
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-    return () => {
-      lenis.off("scroll", onScroll);
-      gsap.ticker.remove(tick);
-      lenis.destroy();
-    };
-  }, []);
 
   /* ─── Level bar + big number ─── */
   const animateLevelBar = useCallback((progress: number, nextIdx: number) => {
