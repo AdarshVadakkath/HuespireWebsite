@@ -374,9 +374,9 @@ const cardData = [
     iconColor: "text-blue-400",
     label: "Step 01",
     title: "Data-Driven Audit",
-    body: "We analyse every touchpoint — traffic, conversion funnels, and revenue leaks — to build a complete picture of where growth is being left on the table.",
+    body: "We find what's broken, what's working, and where your money is quietly disappearing.",
     metric: "2.4×",
-    metricLabel: "avg. conversion lift",
+    metricLabel: "Avg. Conversion Lift",
     accent: "from-blue-900/40 to-black",
     border: "border-blue-500/20",
     tag: "text-blue-400 bg-blue-500/10",
@@ -387,9 +387,9 @@ const cardData = [
     iconColor: "text-emerald-400",
     label: "Step 02",
     title: "Precision Targeting",
-    body: "Hyper-segmented campaigns reach the exact audience at the exact moment — eliminating wasted spend and maximising every dollar of ad budget.",
+    body: "We stop guessing and start hitting the right audience at the right time — every time.",
     metric: "89%",
-    metricLabel: "audience accuracy",
+    metricLabel: "Audience Accuracy",
     accent: "from-emerald-900/40 to-black",
     border: "border-emerald-500/20",
     tag: "text-emerald-400 bg-emerald-500/10",
@@ -400,9 +400,9 @@ const cardData = [
     iconColor: "text-purple-400",
     label: "Step 03",
     title: "Compounding Growth",
-    body: "Each iteration feeds the next — creating a self-reinforcing loop of data, optimisation, and compounding revenue that accelerates month over month.",
+    body: "We scale what works, fix what doesn't, and turn small wins into unstoppable growth.",
     metric: "3.1×",
-    metricLabel: "YoY revenue growth",
+    metricLabel: "YoY Revenue Growth",
     accent: "from-purple-900/40 to-black",
     border: "border-purple-500/20",
     tag: "text-purple-400 bg-purple-500/10",
@@ -417,7 +417,7 @@ const ProcessSection: React.FC = () => {
   );
 
   return (
-    <section className="min-h-screen flex items-center justify-center bg-black text-white px-6">
+    <section className="min-h-screen flex items-center justify-center bg-black text-white px-4 md:px-6 py-16 md:py-0">
       {/* Extra wide wrapper to give stacked cards visual room */}
       <div className="flex flex-col lg:flex-row items-center gap-20 max-w-6xl w-full">
         {/* Left copy */}
@@ -429,17 +429,19 @@ const ProcessSection: React.FC = () => {
             </span>
           </div>
 
-          <h2 className="text-5xl md:text-6xl font-extrabold leading-[1.05] tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-white to-white/40 font-sans">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-white to-white/40 font-sans">
             Built for
             <br />
-            exponential
+            predictable
             <br />
-            results.
+            growth — not
+            <br />
+            lucky wins.
           </h2>
 
           <p className="text-white/50 text-lg leading-relaxed font-light">
-            Three compounding steps that turn raw data into unstoppable growth
-            engines for ambitious brands.
+            A simple 3-step system that turns traffic into customers, and
+            customers into consistent revenue.
           </p>
 
           <div className="flex flex-col gap-5 pt-6 border-t border-white/5 mt-6 w-full max-w-sm">
@@ -468,82 +470,156 @@ const ProcessSection: React.FC = () => {
 
         {/* Right card stack */}
         <div
-          className="flex-1 flex flex-col justify-center items-center gap-8"
-          style={{ minHeight: 520 }}
+          className="flex-1 flex flex-col justify-center items-center gap-8 w-full"
+          style={{ minHeight: 400 }}
         >
-          <CardSwap
-            width={560}
-            height={380}
-            cardDistance={72}
-            verticalDistance={72}
-            skewAmount={4}
-            delay={3500}
-            easing="elastic"
-            swapRef={swapRef}
-          >
-            {cardData.map((c, i) => (
-              <Card
-                key={i}
-                customClass={`bg-gradient-to-br ${c.accent} backdrop-blur-xl border ${c.border} overflow-hidden`}
-              >
-                {/* Subtle noise texture overlay */}
-                <div
-                  className="absolute inset-0 opacity-[0.03] pointer-events-none"
-                  style={{
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
-                    backgroundSize: "200px 200px",
-                  }}
-                />
-
-                <div className="relative z-10 flex flex-col h-full p-9 gap-6">
-                  {/* Top row */}
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`text-xs font-mono uppercase tracking-widest px-3 py-1 rounded-full ${c.tag}`}
-                    >
-                      {c.label}
-                    </span>
-                    {/* Glowing icon */}
-                    <span
-                      className={c.iconColor}
-                      style={{
-                        filter: `drop-shadow(0 0 8px ${c.iconGlow}) drop-shadow(0 0 20px ${c.iconGlow})`,
-                        display: "flex",
-                        alignItems: "center",
-                      }}
-                    >
-                      {c.icon}
-                    </span>
-                  </div>
-
-                  {/* Middle content */}
-                  <div className="flex-1 flex flex-col justify-center gap-3">
-                    <h3
-                      className="text-3xl font-bold leading-tight text-white"
-                      style={{ fontFamily: "'Syne', sans-serif" }}
-                    >
-                      {c.title}
-                    </h3>
-                    <p className="text-white/55 text-base leading-relaxed">
-                      {c.body}
-                    </p>
-                  </div>
-
-                  {/* Bottom metric bar */}
-                  <div className="flex items-end justify-between border-t border-white/10 pt-5">
-                    <div>
-                      <p className="text-3xl font-bold text-white">
-                        {c.metric}
-                      </p>
-                      <p className="text-white/40 text-xs mt-0.5">
-                        {c.metricLabel}
+          {/* Mobile card display */}
+          <div className="block lg:hidden w-full flex justify-center">
+            <CardSwap
+              width={320}
+              height={300}
+              cardDistance={40}
+              verticalDistance={40}
+              skewAmount={3}
+              delay={3500}
+              easing="elastic"
+              swapRef={swapRef}
+            >
+              {cardData.map((c, i) => (
+                <Card
+                  key={i}
+                  customClass={`bg-gradient-to-br ${c.accent} backdrop-blur-xl border ${c.border} overflow-hidden`}
+                >
+                  {/* Subtle noise texture overlay */}
+                  <div
+                    className="absolute inset-0 opacity-[0.03] pointer-events-none"
+                    style={{
+                      backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
+                      backgroundSize: "200px 200px",
+                    }}
+                  />
+                  <div className="relative z-10 flex flex-col h-full p-6 gap-4">
+                    <div className="flex items-center justify-between">
+                      <span
+                        className={`text-xs font-mono uppercase tracking-widest px-3 py-1 rounded-full ${c.tag}`}
+                      >
+                        {c.label}
+                      </span>
+                      <span
+                        className={c.iconColor}
+                        style={{
+                          filter: `drop-shadow(0 0 8px ${c.iconGlow}) drop-shadow(0 0 20px ${c.iconGlow})`,
+                          display: "flex",
+                          alignItems: "center",
+                        }}
+                      >
+                        {c.icon}
+                      </span>
+                    </div>
+                    <div className="flex-1 flex flex-col justify-center gap-2">
+                      <h3
+                        className="text-2xl font-bold leading-tight text-white"
+                        style={{ fontFamily: "'Syne', sans-serif" }}
+                      >
+                        {c.title}
+                      </h3>
+                      <p className="text-white/55 text-sm leading-relaxed">
+                        {c.body}
                       </p>
                     </div>
+                    <div className="flex items-end justify-between border-t border-white/10 pt-4">
+                      <div>
+                        <p className="text-2xl font-bold text-white">
+                          {c.metric}
+                        </p>
+                        <p className="text-white/40 text-xs mt-0.5">
+                          {c.metricLabel}
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </Card>
-            ))}
-          </CardSwap>
+                </Card>
+              ))}
+            </CardSwap>
+          </div>
+
+          {/* Desktop card display */}
+          <div className="hidden lg:block">
+            {" "}
+            <CardSwap
+              width={560}
+              height={380}
+              cardDistance={72}
+              verticalDistance={72}
+              skewAmount={4}
+              delay={3500}
+              easing="elastic"
+              swapRef={swapRef}
+            >
+              {cardData.map((c, i) => (
+                <Card
+                  key={i}
+                  customClass={`bg-gradient-to-br ${c.accent} backdrop-blur-xl border ${c.border} overflow-hidden`}
+                >
+                  {/* Subtle noise texture overlay */}
+                  <div
+                    className="absolute inset-0 opacity-[0.03] pointer-events-none"
+                    style={{
+                      backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
+                      backgroundSize: "200px 200px",
+                    }}
+                  />
+
+                  <div className="relative z-10 flex flex-col h-full p-9 gap-6">
+                    {/* Top row */}
+                    <div className="flex items-center justify-between">
+                      <span
+                        className={`text-xs font-mono uppercase tracking-widest px-3 py-1 rounded-full ${c.tag}`}
+                      >
+                        {c.label}
+                      </span>
+                      {/* Glowing icon */}
+                      <span
+                        className={c.iconColor}
+                        style={{
+                          filter: `drop-shadow(0 0 8px ${c.iconGlow}) drop-shadow(0 0 20px ${c.iconGlow})`,
+                          display: "flex",
+                          alignItems: "center",
+                        }}
+                      >
+                        {c.icon}
+                      </span>
+                    </div>
+
+                    {/* Middle content */}
+                    <div className="flex-1 flex flex-col justify-center gap-3">
+                      <h3
+                        className="text-3xl font-bold leading-tight text-white"
+                        style={{ fontFamily: "'Syne', sans-serif" }}
+                      >
+                        {c.title}
+                      </h3>
+                      <p className="text-white/55 text-base leading-relaxed">
+                        {c.body}
+                      </p>
+                    </div>
+
+                    {/* Bottom metric bar */}
+                    <div className="flex items-end justify-between border-t border-white/10 pt-5">
+                      <div>
+                        <p className="text-3xl font-bold text-white">
+                          {c.metric}
+                        </p>
+                        <p className="text-white/40 text-xs mt-0.5">
+                          {c.metricLabel}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </CardSwap>
+          </div>
 
           {/* Navigation Buttons */}
           <div

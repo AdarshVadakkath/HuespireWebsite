@@ -1,7 +1,17 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import logo from "../../public/logo.png";
 
-const NAV_ITEMS = ["Home", "About", "Services", "Contact"];
+const NAV_ITEMS = [
+  { label: "Home",         id: "home" },
+  { label: "About",        id: "about" },
+  { label: "Services",     id: "services" },
+  { label: "Contact",      id: "contact" },
+];
+
+function scrollTo(id: string) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -446,8 +456,8 @@ export default function Navbar() {
 
             {NAV_ITEMS.map((item, i) => (
               <a
-                key={item}
-                href={`#${item.toLowerCase()}`}
+                key={item.label}
+                href={`#${item.id}`}
                 ref={(el) => {
                   itemRefs.current[i] = el;
                 }}
@@ -455,11 +465,12 @@ export default function Navbar() {
                 onClick={(e) => {
                   e.preventDefault();
                   setActiveIdx(i);
+                  scrollTo(item.id);
                 }}
                 onMouseEnter={() => setHoverIdx(i)}
                 onMouseLeave={() => setHoverIdx(null)}
               >
-                {item}
+                {item.label}
               </a>
             ))}
           </div>
@@ -470,7 +481,7 @@ export default function Navbar() {
             onMouseEnter={() => setCtaHover(true)}
             onMouseLeave={() => setCtaHover(false)}
           >
-            <button className="nav-cta" ref={ctaRef}>
+            <button className="nav-cta" ref={ctaRef} onClick={() => scrollTo("contact")}>
               <span className="cta-dot-wrap">
                 <span className="cta-dot" />
                 <span className="cta-dot-ring" />
@@ -515,15 +526,16 @@ export default function Navbar() {
       <div className={`nav-mobile-overlay${mobileOpen ? " open" : ""}`}>
         {NAV_ITEMS.map((item, i) => (
           <a
-            key={item}
-            href={`#${item.toLowerCase()}`}
+            key={item.label}
+            href={`#${item.id}`}
             className={`nav-mobile-link${activeIdx === i ? " active" : ""}`}
             onClick={() => {
               setActiveIdx(i);
               setMobileOpen(false);
+              scrollTo(item.id);
             }}
           >
-            {item}
+            {item.label}
           </a>
         ))}
         <div className="nav-mobile-cta-wrap">
@@ -531,7 +543,7 @@ export default function Navbar() {
             <button
               className="nav-cta"
               style={{ fontSize: "15px", padding: "14px 32px" }}
-              onClick={() => setMobileOpen(false)}
+              onClick={() => { setMobileOpen(false); scrollTo("contact"); }}
             >
               <span className="cta-dot-wrap">
                 <span className="cta-dot" />

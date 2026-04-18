@@ -1,0 +1,14 @@
+# ══════════════════════════════════════════
+#  Huespire — robots.txt
+#  Allow all crawlers; disallow nothing
+# ══════════════════════════════════════════
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://huespire.com/sitemap.xml
+
+# Block common crawl-wasting paths
+Disallow: /api/
+Disallow: /*.json$

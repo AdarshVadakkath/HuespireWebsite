@@ -12,6 +12,24 @@ body::-webkit-scrollbar {
   display: none; /* Chrome, Safari, Edge */
 }
 
+/* ── Mobile overflow protection ──────────────────────────── */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* Prevent tap highlight on mobile */
+@media (max-width: 768px) {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* Smooth momentum scrolling on iOS */
+  body {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
 /* ── Intro: blinking cursor ──────────────────────────────── */
 @keyframes introCursorBlink {
   0%, 100% { opacity: 1; }

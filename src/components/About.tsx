@@ -8,20 +8,20 @@ gsap.registerPlugin(ScrollTrigger);
 
 const sections = [
   {
-    title: "We Don’t Just Build.",
-    desc: "We craft digital experiences that actually mean something.",
+    title: "We Don't Just Build — We Make It Convert.",
+    desc: "Most agencies build websites. We build systems that bring traffic, convert visitors, and turn clicks into actual customers — not just compliments.",
   },
   {
-    title: "Design Meets Strategy.",
-    desc: "Every pixel is backed by purpose, not guesswork.",
+    title: "Design Meets Strategy — Finally.",
+    desc: "Good design grabs attention. Smart strategy makes money. We combine both so your brand doesn't just look good… it performs.",
   },
   {
-    title: "Built For Impact.",
-    desc: "Performance, clarity, and identity — all in one place.",
+    title: "Built for Impact. Not Just Impressions.",
+    desc: "We focus on what actually matters — conversions, growth, and results. Because likes don't pay bills, customers do.",
   },
   {
     title: "This Is Huespire.",
-    desc: "A creative partner for brands that want more than ordinary.",
+    desc: "A digital growth agency that blends web design, marketing, automation, and creativity into one system — built to scale businesses, not just decorate them.",
   },
 ];
 
@@ -115,11 +115,11 @@ export default function AboutPinned() {
         {sections.map((item, i) => (
           <section
             key={i}
-            className="panel h-screen flex flex-col items-center justify-center px-6"
+            className="panel h-screen flex flex-col items-center justify-center px-4 md:px-6"
           >
             {/* ✅ ABOUT HEADING ONLY FIRST SECTION */}
             {i === 0 && (
-              <h2 className="about-heading text-white  text-7xl  mb-4 tracking-widest font-bold">
+              <h2 className="about-heading text-white text-4xl md:text-7xl mb-4 tracking-widest font-bold">
                 About Us
               </h2>
             )}
@@ -138,19 +138,23 @@ export default function AboutPinned() {
       </div>
 
       {/* ✅ FINAL SECTION (MATCHED FONT) */}
-      <section className="min-h-screen flex items-center justify-center px-6 border-t border-white/10 font-sans">
-        <div className="text-center max-w-3xl">
-          <h2 className="text-[clamp(40px,8vw,120px)] font-extrabold leading-none mb-6">
-            Ready to Work With Us?
+      <section className="min-h-screen flex items-center justify-center px-4 md:px-6 border-t border-white/10 font-sans">
+        <div className="text-center max-w-5xl">
+          <h2 className="text-[clamp(36px,6vw,95px)] font-extrabold leading-none mb-6 tracking-tight">
+            Ready to Turn Your Website Into a Revenue Machine?
           </h2>
 
-          <p className="text-[clamp(16px,2vw,24px)] text-zinc-400 mb-8">
-            Let’s build something meaningful together.
+          <p className="text-[clamp(16px,2vw,24px)] text-zinc-400 mb-8 max-w-3xl mx-auto">
+            Let's build something that actually brings you customers — not just compliments.
           </p>
 
-          <button className="bg-white text-black px-6 py-3 rounded-full font-medium hover:scale-105 transition">
-            Get in Touch
+          <button className="bg-white text-black px-8 py-4 rounded-full font-bold text-[15px] hover:scale-105 transition">
+            Book a Free Strategy Call
           </button>
+          
+          <p className="text-zinc-500 mt-6 text-sm font-medium tracking-wide">
+            No pressure. Just real growth talk.
+          </p>
         </div>
       </section>
     </main>

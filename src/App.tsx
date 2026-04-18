@@ -1,22 +1,23 @@
-import { useState } from "react";
-import MagicBento from "./components/MagicBento";
-import TextSection from "./components/Textsection";
-import Navbar from "./components/Navbar";
-import Cursor from "./components/Cursor";
+import { useState, lazy, Suspense } from "react";
 
-import Intro from "./components/Intro";
-import useLenis from "./hooks/useLenis";
+// ── Above-fold: eager load (critical for LCP & FID) ──
+import Navbar    from "./components/Navbar";
+import Cursor    from "./components/Cursor";
+import Intro     from "./components/Intro";
+import useLenis  from "./hooks/useLenis";
+import bg        from "./assets/bg4.mp4";
 
-import bg from "./assets/bg4.mp4";
-
-import LaserFlow from "./components/LaserFlow";
-import ScrollPinSection from "./components/Scrollpinsection";
-import Testimonials from "./components/Testimonial";
-import ProcessSection from "./components/ProcessSection";
-import Footer from "./components/Footer";
-import ServiceSection from "./components/ServiceSection";
-import About from "./components/About";
-import ContactSection from "./components/ContactSection";
+// ── Below-fold: lazy load (improves TTI & bundle size) ──
+const TextSection    = lazy(() => import("./components/Textsection"));
+const LaserFlow      = lazy(() => import("./components/LaserFlow"));
+const MagicBento     = lazy(() => import("./components/MagicBento"));
+const ScrollPinSection = lazy(() => import("./components/Scrollpinsection"));
+const ServiceSection = lazy(() => import("./components/ServiceSection"));
+const Testimonials   = lazy(() => import("./components/Testimonial"));
+const ProcessSection = lazy(() => import("./components/ProcessSection"));
+const About          = lazy(() => import("./components/About"));
+const ContactSection = lazy(() => import("./components/ContactSection"));
+const Footer         = lazy(() => import("./components/Footer"));
 
 export default function App() {
   const BENTO_Y_OFFSET = 0;
@@ -97,9 +98,9 @@ export default function App() {
             .hero-divider { width: 1px; height: 16px; background: rgba(255,255,255,0.15); }
           `}</style>
 
-          <main className="relative w-full space-y-80">
+          <main className="relative w-full space-y-32 md:space-y-80">
             {/* ─── HERO ─── */}
-            <section className="relative w-full min-h-screen flex items-center overflow-hidden bg-black">
+            <section id="home" className="relative w-full min-h-screen flex items-center overflow-hidden bg-black">
               {/* ── VIDEO BG ── */}
               <video
                 autoPlay
@@ -140,7 +141,7 @@ export default function App() {
               />
 
               {/* ── CONTENT ── */}
-              <div className="relative z-20 w-full px-10 md:px-20 flex flex-col max-w-[660px]">
+              <div className="relative z-20 w-full px-5 md:px-14 lg:px-24 pt-32 md:pt-16 flex flex-col max-w-[780px]">
                 {/* Eyebrow badge */}
                 <div
                   className="hero-animate hero-a1 flex items-center gap-2 mb-6"
@@ -187,7 +188,7 @@ export default function App() {
                     fontSize: "clamp(3.4rem, 7.5vw, 5.8rem)",
                   }}
                 >
-                  <span style={{ color: "#fff" }}>WHERE BRANDS</span>
+                  <span style={{ color: "#fff" }}>YOUR WEBSITE LOOKS GREAT…</span>
                   <br />
                   <span
                     style={{
@@ -198,7 +199,7 @@ export default function App() {
                       WebkitTextFillColor: "transparent",
                     }}
                   >
-                    BECOME LEGENDS.
+                    BUT IS IT GETTING YOU CLIENTS?
                   </span>
                 </h1>
 
@@ -213,17 +214,17 @@ export default function App() {
                     maxWidth: "420px",
                   }}
                 >
-                  We build high-performance brands that don't just look great —
-                  they{" "}
+                  Websites, paid ads, and intelligent systems that drive real
+                  growth for{" "}
                   <em
                     style={{
                       color: "rgba(255,255,255,0.72)",
                       fontStyle: "normal",
                     }}
                   >
-                    convert, scale, and dominate
-                  </em>{" "}
-                  their market.
+                    startups and growing businesses
+                  </em>
+                  .
                 </p>
 
                 {/* Tool pills row */}
@@ -251,22 +252,21 @@ export default function App() {
                   className="hero-animate hero-a5 flex flex-wrap gap-3 items-center mb-10"
                   style={{ fontFamily: "'Inter', sans-serif" }}
                 >
-                  <button className="hero-cta-primary h-[46px] px-7 rounded-full text-white text-[13px] font-semibold tracking-wide flex items-center gap-2">
+                  <button
+                    onClick={() => { const el = document.getElementById("contact"); if (el) el.scrollIntoView({ behavior: "smooth" }); }}
+                    className="hero-cta-primary h-[46px] px-7 rounded-full text-white text-[13px] font-semibold tracking-wide flex items-center gap-2"
+                  >
                     Book a Free Strategy Call
-                    <svg
-                      width="11"
-                      height="11"
-                      viewBox="0 0 11 11"
-                      fill="none"
-                      stroke="white"
-                      strokeWidth="1.8"
-                    >
+                    <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="white" strokeWidth="1.8">
                       <line x1="1" y1="10" x2="10" y2="1" />
                       <polyline points="4,1 10,1 10,7" />
                     </svg>
                   </button>
 
-                  <button className="hero-cta-secondary h-[46px] px-7 rounded-full text-white text-[13px] font-medium tracking-wide">
+                  <button
+                    onClick={() => { const el = document.getElementById("services"); if (el) el.scrollIntoView({ behavior: "smooth" }); }}
+                    className="hero-cta-secondary h-[46px] px-7 rounded-full text-white text-[13px] font-medium tracking-wide"
+                  >
                     See Our Work
                   </button>
                 </div>
@@ -276,13 +276,15 @@ export default function App() {
             </section>
           </main>
 
-          <TextSection />
+          <Suspense fallback={null}>
+            <TextSection />
+          </Suspense>
 
           {/* ── STACKING LAYER ── */}
-          <div className="relative">
-            {/* LaserFlow — behind */}
+          <div id="capabilities" className="relative">
+            {/* LaserFlow — hidden on mobile, visible on md and up */}
             <div
-              className="absolute left-0 right-0 z-10 pointer-events-none"
+              className="absolute left-0 right-0 z-10 pointer-events-none hidden md:block"
               style={{ top: `${LASER_Y_OFFSET}px` }}
             >
               {/* top fade */}
@@ -294,7 +296,9 @@ export default function App() {
                     "linear-gradient(to bottom, #000 0%, transparent 100%)",
                 }}
               />
-              <LaserFlow />
+              <Suspense fallback={null}>
+                <LaserFlow />
+              </Suspense>
             </div>
 
             {/* MagicBento — front */}
@@ -302,17 +306,19 @@ export default function App() {
               className="relative z-20"
               style={{ transform: `translateY(${BENTO_Y_OFFSET}px)` }}
             >
-              <MagicBento />
+              <Suspense fallback={null}>
+                <MagicBento />
+              </Suspense>
             </div>
           </div>
 
-          <ScrollPinSection />
-          <ServiceSection />
-          <Testimonials />
-          <ProcessSection />
-          <About />
-          <ContactSection />
-          <Footer />
+          <Suspense fallback={null}><ScrollPinSection /></Suspense>
+          <div id="services"><Suspense fallback={null}><ServiceSection /></Suspense></div>
+          <Suspense fallback={null}><Testimonials /></Suspense>
+          <Suspense fallback={null}><ProcessSection /></Suspense>
+          <div id="about"><Suspense fallback={null}><About /></Suspense></div>
+          <div id="contact"><Suspense fallback={null}><ContactSection /></Suspense></div>
+          <Suspense fallback={null}><Footer /></Suspense>
         </div>
       )}
     </>

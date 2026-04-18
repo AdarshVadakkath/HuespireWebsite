@@ -247,7 +247,7 @@ export default function ContactSection() {
       </div>
 
       {/* Main content */}
-      <div className="max-w-[1400px] mx-auto px-8 md:px-16 pt-20 pb-32">
+      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-16 pt-14 md:pt-20 pb-20 md:pb-32">
         {/* Big heading */}
         <div className="mb-4">
           <p className="mono text-[11px] tracking-[0.4em] uppercase text-white/30 mb-6">
@@ -255,7 +255,7 @@ export default function ContactSection() {
           </p>
           <h2
             ref={headingRef}
-            className="text-[clamp(52px,9vw,140px)] font-normal leading-[0.9] tracking-tight mb-0"
+            className="text-[clamp(32px,9vw,140px)] font-normal leading-[0.9] tracking-tight mb-0"
             style={{ overflow: "hidden" }}
           >
             {words.map((word, wi) => (
@@ -281,11 +281,11 @@ export default function ContactSection() {
         {/* Divider */}
         <div
           ref={lineRef}
-          className="w-full h-px bg-white/20 mb-20 origin-left"
+          className="w-full h-px bg-white/20 mb-10 md:mb-20 origin-left"
         />
 
         {/* Two column layout */}
-        <div className="grid lg:grid-cols-[1fr_1.2fr] gap-20 xl:gap-32 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-12 lg:gap-20 xl:gap-32 items-start">
           {/* LEFT */}
           <div ref={leftRef}>
             <p className="mono text-white/40 text-[13px] leading-relaxed mb-16 max-w-xs">
@@ -361,7 +361,7 @@ export default function ContactSection() {
           {/* RIGHT — Form */}
           <div ref={rightRef}>
             {/* Form border frame */}
-            <div className="relative border border-white/10 p-10 md:p-12">
+            <div className="relative border border-white/10 p-6 md:p-10 lg:p-12">
               {/* Corner decorations */}
               <span className="absolute top-0 left-0 w-3 h-3 border-t border-l border-white" />
               <span className="absolute top-0 right-0 w-3 h-3 border-t border-r border-white" />
@@ -486,7 +486,7 @@ export default function ContactSection() {
       </div>
 
       {/* Bottom strip */}
-      <div className="border-t border-white/10 px-8 md:px-16 py-5 flex justify-between items-center">
+      <div className="border-t border-white/10 px-5 md:px-8 lg:px-16 py-5 flex flex-col md:flex-row gap-2 justify-between items-center">
         <p className="mono text-[10px] tracking-[0.3em] uppercase text-white/20">
           © 2025 Huespire
         </p>

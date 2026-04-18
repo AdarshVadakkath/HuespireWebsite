@@ -10,258 +10,323 @@ gsap.registerPlugin(ScrollTrigger);
 
 const SLIDES = [
   {
-    label: "Performance",
+    label: "PAID ADVERTISING",
     num: "01",
-    title: "Data backing every",
-    titleEm: "creative decision.",
+    title: "Ads that don't just spend — ",
+    titleEm: "they perform.",
     stats: [
-      { val: "3.2×", unit: "Avg ROAS", desc: "Return on ad spend" },
-      { val: "94%", unit: "Retention", desc: "Year-over-year" },
+      { val: "1M+", unit: "Ad Reach Managed", desc: "Across all campaigns" },
+      { val: "Multi", unit: "Platform", desc: "Meta + Google Ads" },
     ],
     cards: [
       {
         num: "04",
-        title: "Transparent reporting",
-        desc: "Live dashboards so you always know where your budget goes.",
+        title: "Creative Testing",
+        desc: "Multiple variations for better performance.",
       },
       {
         num: "05",
-        title: "Conversion focus",
-        desc: "Every pixel placed with one goal in mind.",
+        title: "Audience Targeting",
+        desc: "Right people, right time.",
       },
       {
         num: "06",
-        title: "Direct access",
-        desc: "No account manager layers between you and results.",
-      },
-    ],
-    nodeLabel: "ROI",
-    left: [
-      {
-        type: "stat" as const,
-        val: "$12M+",
-        unit: "Revenue Driven",
-        detail: "Across all active client accounts in 2024 alone.",
-      },
-      {
-        type: "stat" as const,
-        val: "48hr",
-        unit: "Avg. Onboarding",
-        detail: "From signed contract to live campaign in two days.",
-      },
-      {
-        type: "tag" as const,
-        content: "Verified performance figures from client audits.",
-      },
-    ],
-    right: [
-      {
-        type: "metric" as const,
-        val: "↑ 218%",
-        label: "Pipeline growth",
-        detail: "Median increase across B2B clients Q1–Q4.",
-      },
-      {
-        type: "quote" as const,
-        text: "The results speak for themselves. No fluff, just numbers.",
-      },
-      {
-        type: "metric" as const,
-        val: "22 days",
-        label: "Avg. payback period",
-        detail: "From first spend to recovered investment.",
-      },
-    ],
-  },
-  {
-    label: "Strategy",
-    num: "02",
-    title: "Strategy that",
-    titleEm: "scales with you.",
-    stats: [
-      { val: "140+", unit: "Clients Scaled", desc: "Across 20 industries" },
-      { val: "12yr", unit: "Experience", desc: "Building scalable systems" },
-    ],
-    cards: [
-      {
-        num: "04",
-        title: "Scalable systems",
-        desc: "Infrastructure built for growth from day one.",
-      },
-      {
-        num: "05",
-        title: "Market intelligence",
-        desc: "Real-time data informs every strategic pivot.",
-      },
-      {
-        num: "06",
-        title: "Agile execution",
-        desc: "Fast iterations deliver compounding results.",
-      },
-    ],
-    nodeLabel: "GROW",
-    left: [
-      {
-        type: "stat" as const,
-        val: "6wk",
-        unit: "Strategy Sprint",
-        detail: "Full go-to-market plan delivered in six weeks.",
-      },
-      {
-        type: "stat" as const,
-        val: "3.8×",
-        unit: "LTV Growth",
-        detail: "Average customer lifetime value uplift.",
-      },
-      {
-        type: "tag" as const,
-        content: "Strategy underpins every execution decision we make.",
-      },
-    ],
-    right: [
-      {
-        type: "metric" as const,
-        val: "20+",
-        label: "Industries served",
-        detail: "SaaS, e-com, fintech, health, and more.",
-      },
-      {
-        type: "quote" as const,
-        text: "Strategy without execution is hallucination. We do both.",
-      },
-      {
-        type: "metric" as const,
-        val: "91%",
-        label: "Goal attainment",
-        detail: "Of quarterly KPIs met or exceeded.",
-      },
-    ],
-  },
-  {
-    label: "Creative",
-    num: "03",
-    title: "Creative that",
-    titleEm: "truly converts.",
-    stats: [
-      { val: "500+", unit: "Campaigns", desc: "Launched and optimised" },
-      { val: "4.8★", unit: "Client rating", desc: "Consistently top-rated" },
-    ],
-    cards: [
-      {
-        num: "03",
-        title: "Brand identity",
-        desc: "Distinctive aesthetics built for lasting recognition.",
-      },
-      {
-        num: "05",
-        title: "Copywriting",
-        desc: "Words engineered to drive real action.",
-      },
-      {
-        num: "06",
-        title: "Motion design",
-        desc: "Animation that elevates every brand touchpoint.",
-      },
-    ],
-    nodeLabel: "ART",
-    left: [
-      {
-        type: "stat" as const,
-        val: "72hr",
-        unit: "Creative Turnaround",
-        detail: "Full ad suite delivered in three business days.",
-      },
-      {
-        type: "stat" as const,
-        val: "×4.1",
-        unit: "CTR Lift",
-        detail: "vs. client's previous creative baseline.",
-      },
-      {
-        type: "tag" as const,
-        content: "Award-shortlisted work across three consecutive years.",
-      },
-    ],
-    right: [
-      {
-        type: "metric" as const,
-        val: "A/B+",
-        label: "Every asset tested",
-        detail: "Minimum two creative variants per campaign.",
-      },
-      {
-        type: "quote" as const,
-        text: "Beauty that doesn't convert is just expensive decoration.",
-      },
-      {
-        type: "metric" as const,
-        val: "98%",
-        label: "On-brand delivery",
-        detail: "Brand guideline adherence across all outputs.",
-      },
-    ],
-  },
-  {
-    label: "Analytics",
-    num: "04",
-    title: "Results you",
-    titleEm: "can measure.",
-    stats: [
-      { val: "2.1B", unit: "Impressions", desc: "Delivered last year" },
-      { val: "0 BS", unit: "Guaranteed", desc: "Pure performance only" },
-    ],
-    cards: [
-      {
-        num: "01",
-        title: "A/B testing",
-        desc: "Continuous experimentation for peak performance.",
-      },
-      {
-        num: "02",
-        title: "Attribution model",
-        desc: "Know exactly what revenue every channel drives.",
-      },
-      {
-        num: "04",
-        title: "Monthly reviews",
-        desc: "Full transparency on every metric that matters.",
+        title: "Performance Tracking",
+        desc: "Every rupee tracked, optimized.",
       },
     ],
     nodeLabel: "DATA",
     left: [
       {
         type: "stat" as const,
-        val: "100%",
-        unit: "Data Ownership",
-        detail: "You own your data. Always. No exceptions.",
+        val: "3x+",
+        unit: "ROAS Focus",
+        detail: "Campaigns optimized for real returns.",
       },
       {
         type: "stat" as const,
-        val: "< 1h",
-        unit: "Report Latency",
-        detail: "Dashboards refresh within the hour.",
+        val: "< 48h",
+        unit: "Launch Speed",
+        detail: "From idea to live campaigns, fast.",
       },
       {
         type: "tag" as const,
-        content: "Integrated with GA4, Segment, Snowflake, and more.",
+        content: "Built on Meta & Google ecosystems — no guesswork, just data.",
       },
     ],
     right: [
       {
         type: "metric" as const,
-        val: "14+",
-        label: "Data sources unified",
-        detail: "Single source of truth across your stack.",
+        val: "0 BS",
+        label: "No vanity metrics",
+        detail: "Only results that matter.",
       },
       {
         type: "quote" as const,
-        text: "If you can't measure it, you can't improve it. We measure everything.",
+        text: "Clicks are easy. Conversions are what matter.",
       },
       {
         type: "metric" as const,
-        val: "Real-time",
-        label: "Dashboard updates",
-        detail: "No waiting for Monday morning reports.",
+        val: "Real-Time",
+        label: "Optimization",
+        detail: "Campaign adjustments.",
+      },
+    ],
+  },
+  {
+    label: "AUTOMATION & CRM",
+    num: "02",
+    title: "Turn leads into customers — ",
+    titleEm: "automatically.",
+    stats: [
+      { val: "5x", unit: "Faster Follow-ups", desc: "Speed to lead" },
+      { val: "Multi", unit: "Channel", desc: "Email + WhatsApp" },
+    ],
+    cards: [
+      {
+        num: "04",
+        title: "Lead Capture",
+        desc: "Funnels + forms.",
+      },
+      {
+        num: "05",
+        title: "Nurturing Sequences",
+        desc: "Convert cold → hot.",
+      },
+      {
+        num: "06",
+        title: "CRM Systems",
+        desc: "Organized pipeline.",
+      },
+    ],
+    nodeLabel: "SYNC",
+    left: [
+      {
+        type: "stat" as const,
+        val: "100%",
+        unit: "Lead Tracking",
+        detail: "No missed opportunities.",
+      },
+      {
+        type: "stat" as const,
+        val: "24/7",
+        unit: "Automation Running",
+        detail: "Even when you sleep.",
+      },
+      {
+        type: "tag" as const,
+        content: "Integrated with CRM, WhatsApp, Email & AI tools.",
+      },
+    ],
+    right: [
+      {
+        type: "metric" as const,
+        val: "Zero",
+        label: "Manual Work",
+        detail: "Everything automated.",
+      },
+      {
+        type: "quote" as const,
+        text: "The money is in the follow-up. We automate it.",
+      },
+      {
+        type: "metric" as const,
+        val: "Smart",
+        label: "Workflows",
+        detail: "AI-powered actions.",
+      },
+    ],
+  },
+  {
+    label: "CREATIVE MAKING",
+    num: "03",
+    title: "Creative that grabs attention — ",
+    titleEm: "and converts it.",
+    stats: [
+      { val: "500+", unit: "Creatives Produced", desc: "Across all platforms" },
+      { val: "Multi", unit: "Format", desc: "Video + Static" },
+    ],
+    cards: [
+      {
+        num: "04",
+        title: "Ad Creatives",
+        desc: "Performance-focused.",
+      },
+      {
+        num: "05",
+        title: "Video Content",
+        desc: "Reels, ads, promos.",
+      },
+      {
+        num: "06",
+        title: "Content Strategy",
+        desc: "What to show, when.",
+      },
+    ],
+    nodeLabel: "ARTS",
+    left: [
+      {
+        type: "stat" as const,
+        val: "4x",
+        unit: "Higher Engagement",
+        detail: "Metrics that stand out.",
+      },
+      {
+        type: "stat" as const,
+        val: "72hr",
+        unit: "Fast Delivery",
+        detail: "For standard assets.",
+      },
+      {
+        type: "tag" as const,
+        content: "Designed for ads, social media, and brand growth.",
+      },
+    ],
+    right: [
+      {
+        type: "metric" as const,
+        val: "Scroll",
+        label: "Stopping",
+        detail: "Built for attention.",
+      },
+      {
+        type: "quote" as const,
+        text: "If it doesn't stop the scroll, it doesn't work.",
+      },
+      {
+        type: "metric" as const,
+        val: "High",
+        label: "CTR",
+        detail: "Designed to click.",
+      },
+    ],
+  },
+  {
+    label: "GRAPHIC DESIGN",
+    num: "04",
+    title: "Design that makes your brand ",
+    titleEm: "impossible to ignore.",
+    stats: [
+      { val: "100+", unit: "Design Assets Created", desc: "Custom content" },
+      { val: "Brand", unit: "Systems", desc: "Colors, fonts, visuals" },
+    ],
+    cards: [
+      {
+        num: "04",
+        title: "Social Media Design",
+        desc: "Daily content.",
+      },
+      {
+        num: "05",
+        title: "Branding",
+        desc: "Logos & identity.",
+      },
+      {
+        num: "06",
+        title: "Marketing Assets",
+        desc: "Ads, banners.",
+      },
+    ],
+    nodeLabel: "VIBE",
+    left: [
+      {
+        type: "stat" as const,
+        val: "100%",
+        unit: "Consistent",
+        detail: "Brand Identity.",
+      },
+      {
+        type: "stat" as const,
+        val: "Modern",
+        unit: "UI Design",
+        detail: "Clean and sleek.",
+      },
+      {
+        type: "tag" as const,
+        content: "Built for recognition across all platforms.",
+      },
+    ],
+    right: [
+      {
+        type: "metric" as const,
+        val: "A+",
+        label: "Premium Feel",
+        detail: "Stand out instantly.",
+      },
+      {
+        type: "quote" as const,
+        text: "Good design is seen. Great design is remembered.",
+      },
+      {
+        type: "metric" as const,
+        val: "Visual",
+        label: "Consistency",
+        detail: "Across platforms.",
+      },
+    ],
+  },
+  {
+    label: "WEB DEVELOPMENT",
+    num: "05",
+    title: "Websites that don't just look good — ",
+    titleEm: "they bring you clients.",
+    stats: [
+      { val: "100%", unit: "Custom Built", desc: "No templates, no shortcuts" },
+      { val: "Mobile", unit: "First", desc: "Optimized for all devices" },
+    ],
+    cards: [
+      {
+        num: "04",
+        title: "Landing Pages",
+        desc: "Built for ads & lead generation.",
+      },
+      {
+        num: "05",
+        title: "Funnel Systems",
+        desc: "Guide visitors to convert.",
+      },
+      {
+        num: "06",
+        title: "UI/UX Design",
+        desc: "Smooth, modern experience.",
+      },
+    ],
+    nodeLabel: "CODE",
+    left: [
+      {
+        type: "stat" as const,
+        val: "Day 1",
+        unit: "SEO-Ready",
+        detail: "Built to rank from day one.",
+      },
+      {
+        type: "stat" as const,
+        val: "Fast",
+        unit: "Lightning Speed",
+        detail: "Optimized for better conversions.",
+      },
+      {
+        type: "tag" as const,
+        content:
+          "Built with modern tech, optimized for performance, and designed for growth.",
+      },
+    ],
+    right: [
+      {
+        type: "metric" as const,
+        val: "ROI",
+        label: "Conversion Focused",
+        detail: "Every section has a purpose.",
+      },
+      {
+        type: "quote" as const,
+        text: "A good website looks nice. A great one sells.",
+      },
+      {
+        type: "metric" as const,
+        val: "Scale",
+        label: "Scalable",
+        detail: "Grows with your business.",
       },
     ],
   },
@@ -638,6 +703,347 @@ function BentoSlide({ slide }: { slide: (typeof SLIDES)[number] }) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// MOBILE SLIDE COMPONENT
+// ─────────────────────────────────────────────────────────────────────────────
+
+function MobileSlide({
+  slide,
+  index,
+}: {
+  slide: (typeof SLIDES)[number];
+  index: number;
+}) {
+  const slideRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = slideRef.current;
+    if (!el) return;
+
+    const ctx = gsap.context(() => {
+      // Slide fade-in
+      gsap.fromTo(
+        el,
+        { opacity: 0, y: 60 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            toggleActions: "play none none reverse",
+          },
+        },
+      );
+
+      // Stats stagger
+      const statEls = el.querySelectorAll(".mob-s-stat");
+      gsap.fromTo(
+        statEls,
+        { opacity: 0, scale: 0.9 },
+        {
+          opacity: 1,
+          scale: 1,
+          duration: 0.5,
+          stagger: 0.1,
+          ease: "back.out(1.7)",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 75%",
+            toggleActions: "play none none reverse",
+          },
+        },
+      );
+
+      // Cards stagger
+      const cardEls = el.querySelectorAll(".mob-s-card");
+      gsap.fromTo(
+        cardEls,
+        { opacity: 0, x: -20 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.5,
+          stagger: 0.12,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 65%",
+            toggleActions: "play none none reverse",
+          },
+        },
+      );
+
+      // Featured accent line animation
+      const accentLine = el.querySelector(".mob-featured-accent");
+      if (accentLine) {
+        gsap.fromTo(
+          accentLine,
+          { width: 0 },
+          {
+            width: "100%",
+            duration: 1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 70%",
+              toggleActions: "play none none reverse",
+            },
+          },
+        );
+      }
+    });
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <div ref={slideRef} className="mb-12">
+      {/* Header */}
+      <div className="flex items-center justify-between mb-4">
+        <span
+          className="flex items-center gap-2"
+          style={{
+            fontSize: 9,
+            letterSpacing: "0.22em",
+            color: "rgba(255,255,255,0.2)",
+          }}
+        >
+          <span className="w-5 h-px bg-white/20 inline-block" />
+          {slide.num}
+        </span>
+        <span
+          className="px-3 py-1 border rounded-full"
+          style={{
+            fontSize: 8,
+            letterSpacing: "0.22em",
+            borderColor: "rgba(255,255,255,0.1)",
+            background: "rgba(255,255,255,0.04)",
+            color: "rgba(255,255,255,0.2)",
+          }}
+        >
+          {slide.label.toUpperCase()}
+        </span>
+      </div>
+
+      {/* Featured Area */}
+      <div className="relative bg-[#050505] border border-[#181818] p-5 mb-[3px] overflow-hidden">
+        {/* Ghost number */}
+        <span
+          className="absolute bottom-1 right-2 select-none pointer-events-none leading-none"
+          style={{
+            fontSize: "4rem",
+            fontWeight: 700,
+            color: "rgba(255,255,255,0.03)",
+          }}
+        >
+          {slide.num}
+        </span>
+        <h2
+          className="text-white leading-[1.18] relative z-10"
+          style={{
+            fontSize: "clamp(1.3rem, 5.5vw, 1.8rem)",
+            fontWeight: 300,
+            letterSpacing: "-0.01em",
+          }}
+        >
+          {slide.title}
+          <br />
+          <span style={{ fontWeight: 600 }}>{slide.titleEm}</span>
+        </h2>
+        {/* Accent line */}
+        <div
+          className="mob-featured-accent absolute bottom-0 left-0 h-[2px] bg-white"
+          style={{ width: 0 }}
+        />
+      </div>
+
+      {/* Stats grid */}
+      <div className="grid grid-cols-2 gap-[3px] mb-[3px]">
+        {slide.stats.map((stat, i) => (
+          <div
+            key={i}
+            className="mob-s-stat relative flex flex-col justify-end p-4 bg-[#080808] border border-[#181818] overflow-hidden"
+          >
+            <p
+              style={{
+                fontSize: 9,
+                letterSpacing: "0.18em",
+                color: "rgba(255,255,255,0.18)",
+                marginBottom: 6,
+              }}
+            >
+              0{index * 2 + i + 2}
+            </p>
+            <p
+              style={{
+                fontSize: "clamp(1.4rem, 6vw, 1.8rem)",
+                fontWeight: 600,
+                letterSpacing: "-0.02em",
+                color: "#fff",
+                lineHeight: 1,
+              }}
+            >
+              {stat.val}
+            </p>
+            <p
+              style={{
+                fontSize: 10,
+                letterSpacing: "0.07em",
+                color: "rgba(255,255,255,0.3)",
+                margin: "4px 0 2px",
+              }}
+            >
+              {stat.unit}
+            </p>
+            <p style={{ fontSize: 10, color: "rgba(255,255,255,0.18)" }}>
+              {stat.desc}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      {/* Node + Cards */}
+      <div className="flex flex-col gap-[3px]">
+        {/* Centered node */}
+        <div className="flex items-center justify-center bg-white border border-white py-3">
+          <div
+            className="w-10 h-10 rounded-full bg-black flex items-center justify-center text-white"
+            style={{ fontSize: 9, letterSpacing: "0.14em" }}
+          >
+            {slide.nodeLabel}
+          </div>
+        </div>
+
+        {/* Cards */}
+        {slide.cards.map((card, i) => (
+          <div
+            key={i}
+            className="mob-s-card relative flex flex-col justify-end p-4 bg-[#080808] border border-[#181818] overflow-hidden"
+          >
+            <p
+              style={{
+                fontSize: 9,
+                letterSpacing: "0.18em",
+                color: "rgba(255,255,255,0.18)",
+                marginBottom: 6,
+              }}
+            >
+              {card.num}
+            </p>
+            <h4
+              style={{
+                fontSize: 14,
+                fontWeight: 400,
+                color: "#fff",
+                marginBottom: 4,
+                lineHeight: 1.35,
+              }}
+            >
+              {card.title}
+            </h4>
+            <p
+              style={{
+                fontSize: 11,
+                color: "rgba(255,255,255,0.35)",
+                lineHeight: 1.7,
+              }}
+            >
+              {card.desc}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// MOBILE SERVICE SECTION
+// ─────────────────────────────────────────────────────────────────────────────
+
+function MobileServiceSection() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      if (headerRef.current) {
+        gsap.fromTo(
+          headerRef.current,
+          { opacity: 0, y: 30 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: headerRef.current,
+              start: "top 90%",
+              toggleActions: "play none none reverse",
+            },
+          },
+        );
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <div
+      ref={sectionRef}
+      className="md:hidden bg-black px-4 py-16"
+      style={{ fontFamily: "Helvetica Neue, Helvetica, Arial, sans-serif" }}
+    >
+      {/* Header */}
+      <div ref={headerRef} className="mb-8">
+        <div className="flex items-center gap-2 mb-4">
+          <span
+            style={{
+              fontSize: 9,
+              letterSpacing: "0.22em",
+              color: "rgba(255,255,255,0.2)",
+            }}
+          >
+            WHY WE'RE DIFFERENT
+          </span>
+        </div>
+        <div className="h-px bg-white/[0.06] mb-6" />
+      </div>
+
+      {/* Slides */}
+      {SLIDES.map((slide, i) => (
+        <MobileSlide key={i} slide={slide} index={i} />
+      ))}
+
+      {/* Footer */}
+      <div className="flex items-center justify-between pt-4 border-t border-white/[0.06]">
+        <span
+          style={{
+            fontSize: 9,
+            color: "rgba(255,255,255,0.18)",
+            letterSpacing: "0.14em",
+          }}
+        >
+          SCROLL TO EXPLORE
+        </span>
+        <span
+          style={{
+            fontSize: 9,
+            color: "rgba(255,255,255,0.18)",
+            letterSpacing: "0.14em",
+          }}
+        >
+          SERVICES — HUESPIRE
+        </span>
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // MAIN COMPONENT
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -652,8 +1058,15 @@ export default function ServiceSection() {
   const counterRef = useRef<HTMLSpanElement>(null);
   // Dot refs
   const dotRefs = useRef<(HTMLDivElement | null)[]>([]);
+  // Current slide index for button nav
+  const currentSlideRef = useRef(0);
+  const prevBtnRef = useRef<HTMLButtonElement>(null);
+  const nextBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    // Only run desktop scroll animations on md+
+    if (window.innerWidth < 768) return;
+
     const ctx = gsap.context(() => {
       const slides = gsap.utils.toArray<HTMLElement>(".bento-slide");
       if (!slides.length) return;
@@ -678,6 +1091,18 @@ export default function ServiceSection() {
       const updateUI = (idx: number) => {
         if (idx === lastIdx) return;
         lastIdx = idx;
+        currentSlideRef.current = idx;
+
+        // Update prev/next button states
+        if (prevBtnRef.current) {
+          prevBtnRef.current.style.opacity = idx === 0 ? "0.3" : "1";
+          prevBtnRef.current.style.pointerEvents = idx === 0 ? "none" : "auto";
+        }
+        if (nextBtnRef.current) {
+          nextBtnRef.current.style.opacity = idx === N - 1 ? "0.3" : "1";
+          nextBtnRef.current.style.pointerEvents =
+            idx === N - 1 ? "none" : "auto";
+        }
 
         // Label
         if (labelRef.current) {
@@ -733,7 +1158,7 @@ export default function ServiceSection() {
 
       // ── Build per-slide ScrollTriggers ──
       // Each slide occupies 1/N of the total scroll range
-      const totalH = N * 100; // vh units (in px this becomes N * window.innerHeight)
+
 
       slides.forEach((slide, i) => {
         const startPct = i / N;
@@ -803,99 +1228,167 @@ export default function ServiceSection() {
   }, []);
 
   return (
-    <div
-      ref={wrapperRef}
-      style={{ height: `${N * 100}vh` }}
-      className="relative bg-black"
-    >
-      {/* ── STICKY VIEWPORT ── */}
+    <>
+      {/* ── MOBILE VERSION ── */}
+      <MobileServiceSection />
+
+      {/* ── DESKTOP VERSION ── */}
       <div
-        ref={stickyRef}
-        className="w-full h-screen bg-black flex flex-col overflow-hidden"
-        style={{ fontFamily: "Helvetica Neue, Helvetica, Arial, sans-serif" }}
+        ref={wrapperRef}
+        style={{ height: `${N * 100}vh` }}
+        className="relative bg-black hidden md:block"
       >
-        <div className="flex-1 flex flex-col min-h-0 max-w-[1440px] mx-auto w-full px-4">
-          {/* ── HEADER ── */}
-          <div className="flex items-center justify-between py-[14px] border-b border-white/[0.06] shrink-0">
-            <div className="flex items-center gap-[10px]">
-              <span
-                style={{
-                  fontSize: 9,
-                  letterSpacing: "0.22em",
-                  color: "rgba(255,255,255,0.2)",
-                }}
-              >
-                WHY WE'RE DIFFERENT
-              </span>
-              <span className="w-8 h-px bg-white/10 inline-block" />
-              <span
-                ref={labelRef}
-                style={{
-                  fontSize: 9,
-                  letterSpacing: "0.18em",
-                  color: "rgba(255,255,255,0.42)",
-                }}
-              >
-                {SLIDES[0].label.toUpperCase()}
-              </span>
-            </div>
-            <div className="flex items-center gap-4">
-              <div className="flex gap-[6px] items-center">
-                {SLIDES.map((_, i) => (
-                  <div
-                    key={i}
-                    ref={(el) => {
-                      dotRefs.current[i] = el;
-                    }}
-                    style={{
-                      height: 2,
-                      width: i === 0 ? 36 : 16,
-                      borderRadius: 1,
-                      backgroundColor:
-                        i === 0 ? "#fff" : "rgba(255,255,255,0.15)",
-                    }}
-                  />
-                ))}
+        {/* ── STICKY VIEWPORT ── */}
+        <div
+          ref={stickyRef}
+          className="w-full h-screen bg-black flex flex-col overflow-hidden"
+          style={{ fontFamily: "Helvetica Neue, Helvetica, Arial, sans-serif" }}
+        >
+          <div className="flex-1 flex flex-col min-h-0 max-w-[1440px] mx-auto w-full px-4">
+            {/* ── HEADER ── */}
+            <div className="flex items-center justify-between py-[14px] border-b border-white/[0.06] shrink-0">
+              <div className="flex items-center gap-[10px]">
+                <span
+                  style={{
+                    fontSize: 9,
+                    letterSpacing: "0.22em",
+                    color: "rgba(255,255,255,0.2)",
+                  }}
+                >
+                  SERVICES DESIGNED TO GROW YOUR BUSINESS
+                </span>
+                <span className="w-8 h-px bg-white/10 inline-block" />
+                <span
+                  ref={labelRef}
+                  style={{
+                    fontSize: 9,
+                    letterSpacing: "0.18em",
+                    color: "rgba(255,255,255,0.42)",
+                  }}
+                >
+                  {SLIDES[0].label.toUpperCase()}
+                </span>
               </div>
-              <span
-                ref={counterRef}
-                style={{
-                  fontSize: 10,
-                  letterSpacing: "0.12em",
-                  color: "rgba(255,255,255,0.22)",
-                }}
-                className="tabular-nums"
-              >
-                01 / 0{N}
-              </span>
+              <div className="flex items-center gap-4">
+                <div className="flex gap-[6px] items-center">
+                  {SLIDES.map((_, i) => (
+                    <div
+                      key={i}
+                      ref={(el) => {
+                        dotRefs.current[i] = el;
+                      }}
+                      style={{
+                        height: 2,
+                        width: i === 0 ? 36 : 16,
+                        borderRadius: 1,
+                        backgroundColor:
+                          i === 0 ? "#fff" : "rgba(255,255,255,0.15)",
+                      }}
+                    />
+                  ))}
+                </div>
+                <span
+                  ref={counterRef}
+                  style={{
+                    fontSize: 10,
+                    letterSpacing: "0.12em",
+                    color: "rgba(255,255,255,0.22)",
+                  }}
+                  className="tabular-nums"
+                >
+                  01 / 0{N}
+                </span>
+              </div>
             </div>
-          </div>
 
-          {/* ── SLIDE CONTAINER ── */}
-          <div
-            ref={slidesRef}
-            className="relative flex-1 min-h-0"
-            style={{ paddingTop: 3, paddingBottom: 3 }}
-          >
-            {SLIDES.map((slide, i) => (
-              <BentoSlide key={i} slide={slide} />
-            ))}
-          </div>
-
-          {/* ── PROGRESS BAR ── */}
-          <div className="h-[2px] bg-white/[0.05] relative shrink-0">
+            {/* ── SLIDE CONTAINER ── */}
             <div
-              ref={progressRef}
-              className="absolute left-0 top-0 h-full bg-white"
-              style={{ width: `${(1 / N) * 100}%` }}
-            />
-          </div>
+              ref={slidesRef}
+              className="relative flex-1 min-h-0"
+              style={{ paddingTop: 3, paddingBottom: 3 }}
+            >
+              {SLIDES.map((slide, i) => (
+                <BentoSlide key={i} slide={slide} />
+              ))}
+            </div>
 
-          {/* ── FOOTER ── */}
-          <div className="flex items-center justify-between py-[10px] shrink-0">
-            <div className="flex items-center gap-2">
-              <div className="w-3 h-3 border border-white/20 rounded-sm flex items-center justify-center">
-                <div className="w-[3px] h-[3px] bg-white/40 rounded-sm" />
+            {/* ── PROGRESS BAR ── */}
+            <div className="h-[2px] bg-white/[0.05] relative shrink-0">
+              <div
+                ref={progressRef}
+                className="absolute left-0 top-0 h-full bg-white"
+                style={{ width: `${(1 / N) * 100}%` }}
+              />
+            </div>
+
+            {/* ── FOOTER ── */}
+            <div className="flex items-center justify-between py-[10px] shrink-0">
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 border border-white/20 rounded-sm flex items-center justify-center">
+                  <div className="w-[3px] h-[3px] bg-white/40 rounded-sm" />
+                </div>
+                <span
+                  style={{
+                    fontSize: 9,
+                    color: "rgba(255,255,255,0.18)",
+                    letterSpacing: "0.14em",
+                  }}
+                >
+                  SCROLL TO EXPLORE
+                </span>
+              </div>
+              {/* Prev / Next nav buttons */}
+              <div className="flex items-center gap-3">
+                <button
+                  ref={prevBtnRef}
+                  onClick={() => {
+                    const idx = currentSlideRef.current;
+                    if (idx <= 0 || !wrapperRef.current) return;
+                    const wrapper = wrapperRef.current;
+                    const wrapperTop =
+                      wrapper.getBoundingClientRect().top + window.scrollY;
+                    const segH = wrapper.offsetHeight / N;
+                    window.scrollTo({
+                      top: wrapperTop + (idx - 1) * segH,
+                      behavior: "smooth",
+                    });
+                  }}
+                  className="group flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] transition-all duration-200 text-white/50 hover:text-white text-[11px] font-medium"
+                  style={{
+                    fontFamily: "Helvetica Neue, Helvetica, Arial, sans-serif",
+                    letterSpacing: "0.04em",
+                  }}
+                >
+                  <span className="group-hover:-translate-x-0.5 transition-transform inline-block">
+                    ←
+                  </span>
+                  Prev
+                </button>
+                <button
+                  ref={nextBtnRef}
+                  onClick={() => {
+                    const idx = currentSlideRef.current;
+                    if (idx >= N - 1 || !wrapperRef.current) return;
+                    const wrapper = wrapperRef.current;
+                    const wrapperTop =
+                      wrapper.getBoundingClientRect().top + window.scrollY;
+                    const segH = wrapper.offsetHeight / N;
+                    window.scrollTo({
+                      top: wrapperTop + (idx + 1) * segH,
+                      behavior: "smooth",
+                    });
+                  }}
+                  className="group flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] transition-all duration-200 text-white/50 hover:text-white text-[11px] font-medium"
+                  style={{
+                    fontFamily: "Helvetica Neue, Helvetica, Arial, sans-serif",
+                    letterSpacing: "0.04em",
+                  }}
+                >
+                  Next
+                  <span className="group-hover:translate-x-0.5 transition-transform inline-block">
+                    →
+                  </span>
+                </button>
               </div>
               <span
                 style={{
@@ -904,21 +1397,12 @@ export default function ServiceSection() {
                   letterSpacing: "0.14em",
                 }}
               >
-                SCROLL TO EXPLORE
+                SERVICES — HUESPIRE AGENCY
               </span>
             </div>
-            <span
-              style={{
-                fontSize: 9,
-                color: "rgba(255,255,255,0.18)",
-                letterSpacing: "0.14em",
-              }}
-            >
-              SERVICES — HUESPIRE AGENCY
-            </span>
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }

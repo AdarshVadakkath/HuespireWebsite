@@ -107,7 +107,7 @@ const TestimonialCard = ({
       className="relative overflow-hidden border border-white/8 rounded-sm cursor-default
                  bg-white/[0.03] transition-colors duration-400
                  hover:bg-white/[0.05] hover:border-white/15 group"
-      style={{ padding: isMain ? "52px 48px 48px" : "44px 40px 44px" }}
+      style={{ padding: isMain ? "clamp(28px,5vw,52px) clamp(20px,4vw,48px) clamp(28px,5vw,48px)" : "clamp(24px,4vw,44px) clamp(18px,3.5vw,40px) clamp(24px,4vw,44px)" }}
     >
       {/* Top shimmer line */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
@@ -228,7 +228,7 @@ export default function Testimonials() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-black px-10 py-28 min-h-screen"
+      className="relative overflow-hidden bg-black px-5 md:px-10 py-16 md:py-28 min-h-screen"
     >
       <div className="text-center mb-20">
         <span
@@ -241,7 +241,7 @@ export default function Testimonials() {
         <h2
           ref={headingRef}
           className="text-white font-black mt-6 mb-6"
-          style={{ fontSize: "clamp(80px, 10vw, 128px)" }}
+          style={{ fontSize: "clamp(36px, 10vw, 128px)" }}
         >
           What Our Clients Say
         </h2>
@@ -256,8 +256,8 @@ export default function Testimonials() {
         </p>
       </div>
 
-      <div className="grid gap-5 max-w-5xl mx-auto grid-cols-2">
-        <div className="col-span-2">
+      <div className="grid gap-4 md:gap-5 max-w-5xl mx-auto grid-cols-1 md:grid-cols-2">
+        <div className="col-span-1 md:col-span-2">
           <TestimonialCard
             testimonial={testimonials[0]}
             isMain

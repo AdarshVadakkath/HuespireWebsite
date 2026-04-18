@@ -90,52 +90,120 @@ function MarqueeItem({
 }
 
 export default function TextSection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const row1Ref = useRef<HTMLDivElement>(null);
   const row2Ref = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLDivElement>(null);
+  const marqueeWrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // We use GSAP for flawlessly smooth looping that syncs optimally with Lenis.
+    const section = sectionRef.current;
+    const row1 = row1Ref.current;
+    const row2 = row2Ref.current;
+    if (!section || !row1 || !row2) return;
+
     const ctx = gsap.context(() => {
-      // Create infinite looping tweens
-      const t1 = gsap.to(row1Ref.current, {
+      // ── SMOOTH ENTRANCE on first scroll into view ──
+      // Start with elements hidden & slightly offset
+      gsap.set([labelRef.current, marqueeWrapRef.current], {
+        opacity: 0,
+        y: 40,
+      });
+
+      ScrollTrigger.create({
+        trigger: section,
+        start: "top 85%",
+        once: true,
+        onEnter: () => {
+          gsap.to(labelRef.current, {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: "power3.out",
+          });
+          gsap.to(marqueeWrapRef.current, {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            delay: 0.15,
+            ease: "power3.out",
+          });
+        },
+      });
+
+      // ── INFINITE MARQUEE LOOPS ──
+      // Force GPU layer promotion from the start to prevent first-paint jank
+      gsap.set([row1, row2], {
+        force3D: true,
+        willChange: "transform",
+      });
+
+      const t1 = gsap.to(row1, {
         xPercent: -50,
         ease: "none",
         duration: 35,
         repeat: -1,
+        force3D: true,
       });
 
       const t2 = gsap.fromTo(
-        row2Ref.current,
+        row2,
         { xPercent: -50 },
-        { xPercent: 0, ease: "none", duration: 40, repeat: -1 },
+        { xPercent: 0, ease: "none", duration: 40, repeat: -1, force3D: true },
       );
 
-      // Advanced trick: tie timescale to scroll velocity!
-      // This means when you scroll down or up, the marquee dynamically speeds up smoothly.
+      // ── VELOCITY-LINKED TIMESCALE ──
+      // Scoped to the section so it only fires when the section is actually in view.
+      // This prevents the jank/jump on first scroll-in that happened when it
+      // was tracking velocity from `document.body`.
+      let isInView = false;
+
+      ScrollTrigger.create({
+        trigger: section,
+        start: "top bottom",
+        end: "bottom top",
+        onEnter: () => {
+          isInView = true;
+        },
+        onLeave: () => {
+          isInView = false;
+        },
+        onEnterBack: () => {
+          isInView = true;
+        },
+        onLeaveBack: () => {
+          isInView = false;
+        },
+      });
+
       ScrollTrigger.create({
         trigger: document.body,
         start: "top top",
         end: "bottom bottom",
         onUpdate: (self) => {
-          // Normalize velocity so it's a pleasant boost factor
+          if (!isInView) return;
+
           const velocity = Math.abs(self.getVelocity() / 600);
           const timeScale = 1 + velocity;
 
           gsap.to([t1, t2], {
-            timeScale: timeScale,
-            duration: 0.3,
+            timeScale,
+            duration: 0.4,
             ease: "power2.out",
             overwrite: true,
           });
         },
       });
-    });
+    }, section);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section className="relative w-full bg-black py-28 overflow-hidden flex flex-col items-center justify-center min-h-[50vh]">
+    <section
+      ref={sectionRef}
+      className="relative w-full bg-black py-28 overflow-hidden flex flex-col items-center justify-center min-h-[50vh]"
+    >
       {/* ── BACKGROUND AMBIENT GLOW ── */}
       <div
         className="absolute inset-0 z-0 pointer-events-none opacity-40 mix-blend-screen"
@@ -146,16 +214,11 @@ export default function TextSection() {
       />
 
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500&display=swap');
-
         .word {
-          /* Notice how we only transition transform and colors visually in CSS, 
-             leaving the horizontal sliding completely untouched for GSAP to handle natively! */
           transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), 
                       color 0.5s cubic-bezier(0.22, 1, 0.36, 1), 
                       text-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
           cursor: default;
-          will-change: transform, color, text-shadow;
         }
         
         .word:hover {
@@ -167,7 +230,7 @@ export default function TextSection() {
       `}</style>
 
       {/* ── LABEL ── */}
-      <div className="relative z-10 text-center mb-16 px-4">
+      <div ref={labelRef} className="relative z-10 text-center mb-16 px-4">
         <p
           style={{
             fontSize: "12px",
@@ -184,7 +247,10 @@ export default function TextSection() {
       </div>
 
       {/* ── HORIZONTAL MARQUEE CONTAINER ── */}
-      <div className="relative z-10 w-full flex flex-col items-center justify-center">
+      <div
+        ref={marqueeWrapRef}
+        className="relative z-10 w-full flex flex-col items-center justify-center"
+      >
         {/* ROW 1 */}
         <div className="flex whitespace-nowrap mb-5 md:mb-7 max-w-full">
           <div className="flex w-max" ref={row1Ref}>

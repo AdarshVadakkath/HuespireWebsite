@@ -6,9 +6,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 const items = [
   {
-    title: "Data backing every creative decision.",
+    title: "Data Behind Every Decision",
     description:
-      "We don't just make things look good; we make them perform. Our agency bridges the gap between high-end design and hard-hitting performance marketing.",
+      "We don't rely on “gut feeling.” Every move is backed by real data — so your growth is predictable, not accidental.",
     tag: "Analytics",
     accent: "rgba(99,179,237,0.18)",
     accentLine: "linear-gradient(90deg, #63b3ed, #9f7aea)",
@@ -18,19 +18,19 @@ const items = [
         desc: "Live dashboards so you always know your ROI.",
       },
       {
-        title: "Conversion-Focused Approach",
-        desc: "Every pixel is placed with conversion in mind.",
+        title: "Conversion Tracking",
+        desc: "Know exactly where your revenue comes from.",
       },
       {
-        title: "Dedicated Growth Team",
-        desc: "Direct access to experts, no account manager buffers.",
+        title: "ROI Visibility",
+        desc: "Clear metrics tying spend to growth.",
       },
     ],
   },
   {
-    title: "Strategy that scales with you.",
+    title: "Strategy That Scales With You",
     description:
-      "Whether you're a startup or an enterprise, our strategies are built to evolve with your business and deliver compounding returns over time.",
+      "Whether you're just starting or scaling fast, we build systems that grow with your business — not ones you outgrow in 3 months.",
     tag: "Strategy",
     accent: "rgba(154,230,180,0.15)",
     accentLine: "linear-gradient(90deg, #9ae6b4, #63b3ed)",
@@ -41,15 +41,15 @@ const items = [
       },
       {
         title: "Market Intelligence",
-        desc: "Real-time data informs every strategic pivot.",
+        desc: "Deep research to spot opportunities early.",
       },
-      { title: "Agile Execution", desc: "Fast iterations, faster results." },
+      { title: "Agile Execution", desc: "Fast iterations to capitalise on trends." },
     ],
   },
   {
-    title: "Creative that converts.",
+    title: "Creative That Actually Converts",
     description:
-      "Stunning visuals paired with persuasive copy — we craft brand stories that turn prospects into loyal customers.",
+      "Good design gets attention. Smart design gets results. We combine visuals with psychology to drive action.",
     tag: "Creative",
     accent: "rgba(252,176,176,0.13)",
     accentLine: "linear-gradient(90deg, #fc90b0, #f6ad55)",
@@ -58,17 +58,17 @@ const items = [
         title: "Brand Identity",
         desc: "Distinctive aesthetics built for recognition.",
       },
-      { title: "Copywriting", desc: "Words engineered to drive action." },
+      { title: "Conversion Copywriting", desc: "Words engineered to drive action." },
       {
-        title: "Motion Design",
-        desc: "Animation that elevates every touchpoint.",
+        title: "Motion & Visual Design",
+        desc: "Visuals that stop scrolling and start converting.",
       },
     ],
   },
   {
-    title: "Results you can measure.",
+    title: "Results You Can Measure",
     description:
-      "Every campaign we run is tracked, tested, and optimised. We obsess over the numbers so you can focus on growing your business.",
+      "Every campaign is tracked, tested, and optimized — because “we think it's working” isn't good enough.",
     tag: "Performance",
     accent: "rgba(246,173,85,0.14)",
     accentLine: "linear-gradient(90deg, #f6ad55, #fc90b0)",
@@ -78,11 +78,11 @@ const items = [
         desc: "Continuous experimentation for peak performance.",
       },
       {
-        title: "Attribution Modelling",
+        title: "Attribution Tracking",
         desc: "Know exactly what's driving your revenue.",
       },
       {
-        title: "Monthly Reviews",
+        title: "Performance Reviews",
         desc: "Full transparency on every metric that matters.",
       },
     ],
@@ -92,24 +92,434 @@ const items = [
 const LEFT_BULLETS = [
   {
     title: "Transparent Reporting",
-    desc: "Live dashboards so you always know your ROI.",
+    desc: "No confusing dashboards or “marketing jargon.” You see exactly what's working — and what's making you money.",
   },
   {
     title: "Conversion-Focused Approach",
-    desc: "Every pixel is placed with conversion in mind.",
+    desc: "Every page, ad, and system is built to convert — not just impress your competitors.",
   },
   {
     title: "Dedicated Growth Team",
-    desc: "Direct access to experts, no account manager buffers.",
+    desc: "You work with people who actually execute — not layers of account managers slowing things down.",
   },
 ];
 
 const STATS = [
-  { value: "40+", label: "Brands" },
-  { value: "3×", label: "Avg. ROI" },
-  { value: "12", label: "Industries" },
+  { value: "40+", label: "Brands", subtitle: "Businesses scaled with real systems" },
+  { value: "3×", label: "Avg. ROI", subtitle: "Because guesswork isn't a strategy" },
+  { value: "12", label: "Industries", subtitle: "Tested across markets, not just one niche" },
 ];
 
+/* ─────────────── MOBILE CARD ─────────────── */
+function MobileCard({
+  item,
+  index,
+}: {
+  item: (typeof items)[number];
+  index: number;
+}) {
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el) return;
+
+    const ctx = gsap.context(() => {
+      // Card fade-in from below
+      gsap.fromTo(
+        el,
+        { opacity: 0, y: 50 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+
+      // Stagger bullets inside
+      const bullets = el.querySelectorAll(".mob-bullet");
+      gsap.fromTo(
+        bullets,
+        { opacity: 0, x: -20 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.5,
+          stagger: 0.12,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 75%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+    });
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <div
+      ref={cardRef}
+      className="relative border border-white/[0.08] bg-[rgba(12,12,12,0.8)] backdrop-blur-md overflow-hidden"
+      style={{ borderRadius: 2 }}
+    >
+      {/* Accent top line */}
+      <div
+        className="absolute top-0 left-0 right-0 h-[2px]"
+        style={{ background: item.accentLine }}
+      />
+
+      {/* Ambient glow */}
+      <div
+        className="absolute -top-20 -right-20 w-[200px] h-[200px] rounded-full pointer-events-none"
+        style={{ background: item.accent, opacity: 0.35, filter: "blur(60px)" }}
+      />
+
+      <div className="relative z-10 p-6">
+        {/* Header */}
+        <div className="flex items-center justify-between mb-5">
+          <span
+            className="flex items-center gap-2 text-[10px] font-bold tracking-[0.16em] uppercase"
+            style={{ color: "rgba(255,255,255,0.25)" }}
+          >
+            <span
+              className="inline-block w-5 h-px"
+              style={{ background: "rgba(255,255,255,0.18)" }}
+            />
+            0{index + 1}
+          </span>
+          <span
+            className="px-3 py-1 rounded-full border text-[9px] font-semibold tracking-[0.1em] uppercase"
+            style={{
+              borderColor: "rgba(255,255,255,0.1)",
+              background: "rgba(255,255,255,0.04)",
+              color: "rgba(255,255,255,0.3)",
+            }}
+          >
+            {item.tag}
+          </span>
+        </div>
+
+        {/* Title */}
+        <h3
+          className="text-white font-bold leading-[1.2] mb-3"
+          style={{
+            fontSize: "clamp(1.2rem, 5vw, 1.6rem)",
+            letterSpacing: "-0.025em",
+          }}
+        >
+          {item.title}
+        </h3>
+
+        {/* Description */}
+        <p
+          className="text-[13px] leading-[1.85] mb-6"
+          style={{ color: "rgba(255,255,255,0.4)", fontWeight: 300 }}
+        >
+          {item.description}
+        </p>
+
+        {/* Divider */}
+        <div
+          className="h-px mb-5"
+          style={{ background: "rgba(255,255,255,0.06)" }}
+        />
+
+        {/* Bullets */}
+        {item.bullets.map((b, j) => (
+          <div
+            key={j}
+            className="mob-bullet flex items-start gap-3 py-3"
+            style={{
+              borderTop:
+                j > 0 ? "1px solid rgba(255,255,255,0.05)" : "none",
+            }}
+          >
+            <div
+              className="w-[5px] h-[5px] rounded-full flex-shrink-0 mt-[7px]"
+              style={{ background: "rgba(255,255,255,0.45)" }}
+            />
+            <div>
+              <p
+                className="text-[13px] font-semibold text-white"
+                style={{ marginBottom: 3 }}
+              >
+                {b.title}
+              </p>
+              <p
+                className="text-[12px] leading-[1.65]"
+                style={{ color: "rgba(255,255,255,0.38)", fontWeight: 300 }}
+              >
+                {b.desc}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ─────────────── MOBILE LAYOUT ─────────────── */
+function MobileScrollPinSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLDivElement>(null);
+  const statsRef = useRef<HTMLDivElement>(null);
+  const bulletsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Heading animation
+      if (headingRef.current) {
+        gsap.fromTo(
+          headingRef.current,
+          { opacity: 0, y: 40 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.9,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: headingRef.current,
+              start: "top 85%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+      }
+
+      // Stats animation
+      if (statsRef.current) {
+        const statCells = statsRef.current.querySelectorAll(".mob-stat-cell");
+        gsap.fromTo(
+          statCells,
+          { opacity: 0, y: 20, scale: 0.95 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.6,
+            stagger: 0.1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: statsRef.current,
+              start: "top 85%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+      }
+
+      // Left bullets animation
+      if (bulletsRef.current) {
+        const rows = bulletsRef.current.querySelectorAll(".mob-left-bullet");
+        gsap.fromTo(
+          rows,
+          { opacity: 0, x: -30 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.6,
+            stagger: 0.15,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: bulletsRef.current,
+              start: "top 85%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      className="md:hidden bg-black py-20 px-5"
+      style={{ fontFamily: "'Inter', sans-serif" }}
+    >
+      {/* Noise overlay */}
+      <div
+        className="absolute inset-0 pointer-events-none z-0 opacity-40"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E")`,
+        }}
+      />
+
+      <div ref={headingRef} className="relative z-10 mb-10">
+        {/* Eyebrow */}
+        <span
+          className="inline-flex items-center gap-2 px-3 py-[5px] rounded-full border mb-5"
+          style={{
+            borderColor: "rgba(255,255,255,0.1)",
+            background: "rgba(255,255,255,0.03)",
+            fontSize: 9,
+            fontWeight: 600,
+            letterSpacing: "0.18em",
+            textTransform: "uppercase",
+            color: "rgba(255,255,255,0.45)",
+          }}
+        >
+          <span
+            className="w-[6px] h-[6px]"
+            style={{ background: "rgba(255,255,255,0.4)", flexShrink: 0 }}
+          />
+          Why we&apos;re different
+        </span>
+
+        {/* Heading */}
+        <h2
+          className="font-extrabold leading-[1.02] tracking-tight text-white mb-2"
+          style={{
+            fontSize: "clamp(2rem, 8vw, 2.8rem)",
+            letterSpacing: "-0.03em",
+          }}
+        >
+          Why We're Different
+          <br />
+          <span
+            style={{
+              backgroundImage:
+                "linear-gradient(120deg, #fff 0%, rgba(255,255,255,0.38) 100%)",
+              backgroundClip: "text",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              fontSize: "clamp(1.2rem, 4.5vw, 1.5rem)",
+              fontWeight: 600,
+              display: "block",
+              marginTop: "4px",
+            }}
+          >
+            (And Why It Matters for Your Growth)
+          </span>
+        </h2>
+
+        {/* Description */}
+        <p
+          className="mt-4 text-[14px] leading-[1.85]"
+          style={{ color: "rgba(255,255,255,0.38)", fontWeight: 300 }}
+        >
+          We don't just make things look good — we make them perform. By combining design, marketing, and automation, we build systems that actually drive results (not just reports).
+        </p>
+      </div>
+
+      {/* Stats */}
+      <div
+        ref={statsRef}
+        className="relative z-10 grid grid-cols-3 gap-px mb-10"
+        style={{
+          border: "1px solid rgba(255,255,255,0.07)",
+          background: "rgba(255,255,255,0.07)",
+        }}
+      >
+        {STATS.map((s) => (
+          <div
+            key={s.label}
+            className="mob-stat-cell flex flex-col items-start gap-1 p-3"
+            style={{ background: "rgba(255,255,255,0.02)" }}
+          >
+            <span
+              className="text-[18px] font-bold text-white"
+              style={{ letterSpacing: "-0.03em" }}
+            >
+              {s.value}
+            </span>
+            <span
+              className="text-[9px] font-medium uppercase"
+              style={{
+                color: "rgba(255,255,255,0.3)",
+                letterSpacing: "0.08em",
+              }}
+            >
+              {s.label}
+            </span>
+            <span
+              className="text-[8px] leading-tight"
+              style={{ color: "rgba(255,255,255,0.18)", marginTop: '2px' }}
+            >
+              {s.subtitle}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {/* Left bullets */}
+      <div ref={bulletsRef} className="relative z-10 mb-12">
+        {LEFT_BULLETS.map((b, i) => (
+          <div
+            key={i}
+            className="mob-left-bullet flex items-start gap-3 py-3"
+            style={{
+              borderTop: i > 0 ? "1px solid rgba(255,255,255,0.05)" : "none",
+            }}
+          >
+            <div
+              className="flex-shrink-0 w-[22px] h-[22px] flex items-center justify-center mt-[1px]"
+              style={{
+                border: "1px solid rgba(255,255,255,0.08)",
+                background: "rgba(255,255,255,0.04)",
+                fontSize: 8,
+                fontWeight: 700,
+                color: "rgba(255,255,255,0.3)",
+                letterSpacing: "0.05em",
+              }}
+            >
+              0{i + 1}
+            </div>
+            <div>
+              <p
+                className="text-[13px] font-semibold text-white"
+                style={{ marginBottom: 3 }}
+              >
+                {b.title}
+              </p>
+              <p
+                className="text-[12px] leading-[1.65]"
+                style={{ color: "rgba(255,255,255,0.35)", fontWeight: 300 }}
+              >
+                {b.desc}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Cards */}
+      <div className="relative z-10 flex flex-col gap-5">
+        {items.map((item, i) => (
+          <MobileCard key={i} item={item} index={i} />
+        ))}
+      </div>
+
+      {/* Progress indicator */}
+      <div className="relative z-10 mt-8 flex items-center justify-center gap-2">
+        {items.map((_, i) => (
+          <div
+            key={i}
+            className="h-[2px] rounded-full"
+            style={{
+              width: 14,
+              background: "rgba(255,255,255,0.15)",
+            }}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ─────────────── MAIN EXPORT ─────────────── */
 export default function ScrollPinSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
@@ -211,6 +621,9 @@ export default function ScrollPinSection() {
 
   /* ─── ScrollTrigger pin ─── */
   useEffect(() => {
+    // Only run desktop pin on md+
+    if (window.innerWidth < 768) return;
+
     const ctx = gsap.context(() => {
       const slides = slidesRef.current.filter(Boolean) as HTMLDivElement[];
       if (!slides.length) return;
@@ -252,6 +665,8 @@ export default function ScrollPinSection() {
 
   /* ─── Wheel snap ─── */
   useEffect(() => {
+    if (window.innerWidth < 768) return;
+
     let cooldown = false;
     const onWheel = (e: WheelEvent) => {
       const section = sectionRef.current;
@@ -282,6 +697,8 @@ export default function ScrollPinSection() {
 
   /* ─── Keyboard ─── */
   useEffect(() => {
+    if (window.innerWidth < 768) return;
+
     const handler = (e: KeyboardEvent) => {
       if (e.key === "ArrowRight" || e.key === "ArrowDown") {
         const n = currentRef.current + 1;
@@ -483,7 +900,11 @@ export default function ScrollPinSection() {
         .sp-seg.active { background: #fff; }
       `}</style>
 
-      <div ref={containerRef} className="bg-black sp-wrap">
+      {/* ── MOBILE VERSION ── */}
+      <MobileScrollPinSection />
+
+      {/* ── DESKTOP VERSION ── */}
+      <div ref={containerRef} className="bg-black sp-wrap hidden md:block">
         <section
           ref={sectionRef}
           className="pin-section relative w-full h-screen bg-black flex flex-col justify-center overflow-hidden"
@@ -577,8 +998,7 @@ export default function ScrollPinSection() {
 
                 {/* Heading */}
                 <h2 className="sp-left-h">
-                  Why we&apos;re
-                  <br />
+                  Why We're Different
                   <span
                     style={{
                       backgroundImage:
@@ -586,25 +1006,29 @@ export default function ScrollPinSection() {
                       backgroundClip: "text",
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
+                      fontSize: "clamp(1.5rem, 3vw, 2.2rem)",
+                      fontWeight: 600,
+                      display: "block",
+                      marginTop: "12px",
+                      letterSpacing: "-0.02em"
                     }}
                   >
-                    different.
+                    (And Why It Matters for Your Growth)
                   </span>
                 </h2>
 
                 {/* Description */}
                 <p className="sp-left-desc">
-                  We don't just make things look good; we make them perform.
-                  Bridging the gap between high-end design and hard-hitting
-                  performance marketing.
+                  We don't just make things look good — we make them perform. By combining design, marketing, and automation, we build systems that actually drive results (not just reports).
                 </p>
 
                 {/* Stats */}
                 <div className="sp-stat-grid">
                   {STATS.map((s) => (
-                    <div key={s.label} className="sp-stat-cell">
-                      <span className="sp-stat-val">{s.value}</span>
-                      <span className="sp-stat-lbl">{s.label}</span>
+                    <div key={s.label} className="sp-stat-cell flex-1 flex flex-col" style={{ padding: "16px" }}>
+                      <span className="sp-stat-val mb-1">{s.value}</span>
+                      <span className="sp-stat-lbl mb-2">{s.label}</span>
+                      <span className="text-[11px] leading-[1.3] text-white/30 font-medium">{s.subtitle}</span>
                     </div>
                   ))}
                 </div>
@@ -688,7 +1112,7 @@ export default function ScrollPinSection() {
                 ))}
               </div>
 
-              {/* Progress bar + counter */}
+              {/* Progress bar + counter + nav buttons */}
               <div
                 style={{
                   display: "flex",
@@ -697,6 +1121,17 @@ export default function ScrollPinSection() {
                   marginTop: "1.5rem",
                 }}
               >
+                {/* Prev button */}
+                <button
+                  onClick={() => { const n = currentRef.current - 1; if (n >= 0) goTo(n); }}
+                  className="group flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] backdrop-blur-md transition-all duration-200 text-white/50 hover:text-white text-sm font-medium"
+                  style={{ fontFamily: "Inter, sans-serif" }}
+                >
+                  <span className="group-hover:-translate-x-0.5 transition-transform inline-block text-xs">←</span>
+                  Prev
+                </button>
+
+                {/* Dot segments */}
                 {items.map((_, i) => (
                   <button
                     key={i}
@@ -705,9 +1140,11 @@ export default function ScrollPinSection() {
                     onClick={() => goTo(i)}
                   />
                 ))}
+
+                {/* Counter */}
                 <span
                   style={{
-                    marginLeft: "8px",
+                    marginLeft: "4px",
                     fontSize: "11px",
                     fontWeight: 600,
                     color: "rgba(255,255,255,0.22)",
@@ -719,6 +1156,16 @@ export default function ScrollPinSection() {
                   <span style={{ color: "rgba(255,255,255,0.1)" }}>/</span>{" "}
                   {String(items.length).padStart(2, "0")}
                 </span>
+
+                {/* Next button */}
+                <button
+                  onClick={() => { const n = currentRef.current + 1; if (n < items.length) goTo(n); }}
+                  className="group flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] backdrop-blur-md transition-all duration-200 text-white/50 hover:text-white text-sm font-medium"
+                  style={{ fontFamily: "Inter, sans-serif" }}
+                >
+                  Next
+                  <span className="group-hover:translate-x-0.5 transition-transform inline-block text-xs">→</span>
+                </button>
               </div>
             </div>
           </div>
