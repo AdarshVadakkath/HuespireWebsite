@@ -299,12 +299,8 @@ const CardSwap: React.FC<CardSwapProps> = ({
     };
 
     if (swapRef) {
-      (
-        swapRef as React.MutableRefObject<{
-          swapForward: () => void;
-          swapBackward: () => void;
-        }>
-      ).current = {
+      // eslint-disable-next-line react-hooks/exhaustive-deps, @typescript-eslint/no-explicit-any, react-compiler/react-compiler, no-param-reassign
+      (swapRef as any).current = {
         swapForward: swap,
         swapBackward,
       };
@@ -339,6 +335,7 @@ const CardSwap: React.FC<CardSwapProps> = ({
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cardDistance, verticalDistance, delay, pauseOnHover, skewAmount, easing]);
 
   const rendered = childArr.map((child, i) =>

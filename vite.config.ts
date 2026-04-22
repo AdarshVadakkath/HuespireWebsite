@@ -48,6 +48,12 @@ export default defineConfig({
   // Dev server optimisations
   server: {
     port: 5173,
+    proxy: {
+      "/api": {
+        target: "http://localhost:3001",
+        changeOrigin: true,
+      },
+    },
   },
 
   // Optimise pre-bundling during dev

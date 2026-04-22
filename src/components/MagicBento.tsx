@@ -20,7 +20,7 @@ const CapabilitiesSection = () => {
           <Heading />
 
           <div className="grid grid-cols-1 md:grid-cols-5 gap-5 relative z-0">
-            <div className="md:col-span-2 group relative bg-white border border-zinc-200 rounded-3xl">
+            <div className="md:col-span-2 group relative bg-white  rounded-3xl">
               <div className="p-6 h-full flex flex-col justify-between">
                 <div className="flex gap-6 h-full">
                   {/* LEFT: Content */}
@@ -227,7 +227,7 @@ const CapabilitiesSection = () => {
               </div>
             </div>
 
-            <div className="md:col-span-3 group relative bg-white border border-zinc-200 rounded-3xl overflow-hidden">
+            <div className="md:col-span-3 group relative bg-white  rounded-3xl overflow-hidden">
               <div className="grid md:grid-cols-2 h-full mobile-bento-inner-2">
                 {/* LEFT SIDE */}
                 <div className="p-8 flex flex-col justify-between">

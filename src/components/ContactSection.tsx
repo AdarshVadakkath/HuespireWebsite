@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -14,6 +14,141 @@ export default function ContactSection() {
   const rightRef = useRef<HTMLDivElement>(null);
   const infoItemsRef = useRef<HTMLDivElement>(null);
   const marqueRef = useRef<HTMLDivElement>(null);
+
+  // ── Country codes ──────────────────────────────────────────
+  const countryCodes = [
+    { code: "+91", flag: "🇮🇳", country: "India" },
+    { code: "+1", flag: "🇺🇸", country: "USA" },
+    { code: "+44", flag: "🇬🇧", country: "UK" },
+    { code: "+61", flag: "🇦🇺", country: "Australia" },
+    { code: "+971", flag: "🇦🇪", country: "UAE" },
+    { code: "+966", flag: "🇸🇦", country: "Saudi Arabia" },
+    { code: "+974", flag: "🇶🇦", country: "Qatar" },
+    { code: "+968", flag: "🇴🇲", country: "Oman" },
+    { code: "+973", flag: "🇧🇭", country: "Bahrain" },
+    { code: "+965", flag: "🇰🇼", country: "Kuwait" },
+    { code: "+49", flag: "🇩🇪", country: "Germany" },
+    { code: "+33", flag: "🇫🇷", country: "France" },
+    { code: "+81", flag: "🇯🇵", country: "Japan" },
+    { code: "+86", flag: "🇨🇳", country: "China" },
+    { code: "+82", flag: "🇰🇷", country: "South Korea" },
+    { code: "+65", flag: "🇸🇬", country: "Singapore" },
+    { code: "+60", flag: "🇲🇾", country: "Malaysia" },
+    { code: "+55", flag: "🇧🇷", country: "Brazil" },
+    { code: "+52", flag: "🇲🇽", country: "Mexico" },
+    { code: "+27", flag: "🇿🇦", country: "South Africa" },
+    { code: "+234", flag: "🇳🇬", country: "Nigeria" },
+    { code: "+254", flag: "🇰🇪", country: "Kenya" },
+    { code: "+7", flag: "🇷🇺", country: "Russia" },
+    { code: "+39", flag: "🇮🇹", country: "Italy" },
+    { code: "+34", flag: "🇪🇸", country: "Spain" },
+    { code: "+31", flag: "🇳🇱", country: "Netherlands" },
+    { code: "+46", flag: "🇸🇪", country: "Sweden" },
+    { code: "+41", flag: "🇨🇭", country: "Switzerland" },
+    { code: "+48", flag: "🇵🇱", country: "Poland" },
+    { code: "+63", flag: "🇵🇭", country: "Philippines" },
+    { code: "+62", flag: "🇮🇩", country: "Indonesia" },
+    { code: "+66", flag: "🇹🇭", country: "Thailand" },
+    { code: "+84", flag: "🇻🇳", country: "Vietnam" },
+    { code: "+92", flag: "🇵🇰", country: "Pakistan" },
+    { code: "+880", flag: "🇧🇩", country: "Bangladesh" },
+    { code: "+94", flag: "🇱🇰", country: "Sri Lanka" },
+    { code: "+977", flag: "🇳🇵", country: "Nepal" },
+  ];
+
+  // ── Form state ──────────────────────────────────────────
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    company: "",
+    countryCode: "+91",
+    phone: "",
+    service: "Select a service",
+    budget: "Select budget",
+    message: "",
+  });
+  const [submitStatus, setSubmitStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [statusMessage, setStatusMessage] = useState("");
+  const [formErrors, setFormErrors] = useState<Record<string, string>>({});
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    // Clear error for this field on edit
+    if (formErrors[name]) {
+      setFormErrors((prev) => {
+        const next = { ...prev };
+        delete next[name];
+        return next;
+      });
+    }
+  };
+
+  const validateForm = (): boolean => {
+    const errors: Record<string, string> = {};
+
+    if (!formData.name.trim() || formData.name.trim().length < 2) {
+      errors.name = "Name is required (min 2 characters).";
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!formData.email.trim() || !emailRegex.test(formData.email.trim())) {
+      errors.email = "Please enter a valid email address.";
+    }
+
+    if (formData.phone.trim() && !/^[\d\s()-]{6,15}$/.test(formData.phone.trim())) {
+      errors.phone = "Please enter a valid phone number.";
+    }
+
+    if (!formData.service || formData.service === "Select a service") {
+      errors.service = "Please select a service.";
+    }
+
+    if (!formData.message.trim() || formData.message.trim().length < 10) {
+      errors.message = "Message is required (min 10 characters).";
+    }
+
+    setFormErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatusMessage("");
+
+    if (!validateForm()) return;
+
+    setSubmitStatus("loading");
+
+    try {
+      // Combine countryCode + phone for the backend
+      const payload = {
+        ...formData,
+        phone: formData.phone.trim() ? `${formData.countryCode} ${formData.phone.trim()}` : "",
+      };
+
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        setSubmitStatus("success");
+        setStatusMessage(data.message || "Message sent successfully!");
+        setFormData({ name: "", email: "", company: "", countryCode: "+91", phone: "", service: "Select a service", budget: "Select budget", message: "" });
+        setFormErrors({});
+      } else {
+        setSubmitStatus("error");
+        setStatusMessage(data.message || "Failed to send message.");
+      }
+    } catch {
+      setSubmitStatus("error");
+      setStatusMessage("Failed to send message. Please try again later.");
+    }
+  };
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -372,17 +507,19 @@ export default function ContactSection() {
                 Send a Message
               </p>
 
-              <form className="space-y-8">
+              <form className="space-y-8" onSubmit={handleSubmit}>
                 {/* Row: Name + Email */}
                 <div className="grid sm:grid-cols-2 gap-8">
                   {[
                     {
                       label: "Your Name *",
+                      name: "name",
                       type: "text",
                       placeholder: "John Doe",
                     },
                     {
                       label: "Email Address *",
+                      name: "email",
                       type: "email",
                       placeholder: "john@company.com",
                     },
@@ -393,25 +530,72 @@ export default function ContactSection() {
                       </label>
                       <input
                         type={f.type}
+                        name={f.name}
+                        value={formData[f.name as keyof typeof formData]}
+                        onChange={handleChange}
                         placeholder={f.placeholder}
-                        className="w-full bg-transparent border-b border-white/15 pb-3 text-white focus:outline-none focus:border-white transition-colors duration-300"
+                        className={`w-full bg-transparent border-b pb-3 text-white focus:outline-none transition-colors duration-300 ${
+                          formErrors[f.name] ? "border-red-500" : "border-white/15 focus:border-white"
+                        }`}
                       />
                       <div className="field-border absolute bottom-0 left-0 right-0 h-px bg-white" />
+                      {formErrors[f.name] && (
+                        <p className="text-red-400 text-[11px] mt-2 tracking-wide">{formErrors[f.name]}</p>
+                      )}
                     </div>
                   ))}
                 </div>
 
-                {/* Company */}
-                <div className="field-wrap relative">
-                  <label className="mono text-[10px] tracking-[0.3em] uppercase text-white/30 block mb-3">
-                    Company Name
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Your Company"
-                    className="w-full bg-transparent border-b border-white/15 pb-3 text-white focus:outline-none focus:border-white transition-colors duration-300"
-                  />
-                  <div className="field-border absolute bottom-0 left-0 right-0 h-px bg-white" />
+                {/* Row: Company + Phone */}
+                <div className="grid sm:grid-cols-2 gap-8">
+                  <div className="field-wrap relative">
+                    <label className="mono text-[10px] tracking-[0.3em] uppercase text-white/30 block mb-3">
+                      Company Name
+                    </label>
+                    <input
+                      type="text"
+                      name="company"
+                      value={formData.company}
+                      onChange={handleChange}
+                      placeholder="Your Company"
+                      className="w-full bg-transparent border-b border-white/15 pb-3 text-white focus:outline-none focus:border-white transition-colors duration-300"
+                    />
+                    <div className="field-border absolute bottom-0 left-0 right-0 h-px bg-white" />
+                  </div>
+                  <div className="field-wrap relative">
+                    <label className="mono text-[10px] tracking-[0.3em] uppercase text-white/30 block mb-3">
+                      Mobile Number
+                    </label>
+                    <div className="flex gap-3 items-end">
+                      <select
+                        name="countryCode"
+                        value={formData.countryCode}
+                        onChange={handleChange}
+                        className="bg-transparent border-b border-white/15 pb-3 text-white/80 focus:outline-none focus:border-white transition-colors duration-300 appearance-none cursor-pointer shrink-0 pr-1"
+                        style={{ width: "90px", fontSize: "13px" }}
+                      >
+                        {countryCodes.map((c) => (
+                          <option key={c.code + c.country} value={c.code} style={{ background: "#111" }}>
+                            {c.flag} {c.code}
+                          </option>
+                        ))}
+                      </select>
+                      <input
+                        type="tel"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleChange}
+                        placeholder="98765 43210"
+                        className={`flex-1 bg-transparent border-b pb-3 text-white focus:outline-none transition-colors duration-300 ${
+                          formErrors.phone ? "border-red-500" : "border-white/15 focus:border-white"
+                        }`}
+                      />
+                    </div>
+                    <div className="field-border absolute bottom-0 left-0 right-0 h-px bg-white" />
+                    {formErrors.phone && (
+                      <p className="text-red-400 text-[11px] mt-2 tracking-wide">{formErrors.phone}</p>
+                    )}
+                  </div>
                 </div>
 
                 {/* Row: Service + Budget */}
@@ -419,6 +603,7 @@ export default function ContactSection() {
                   {[
                     {
                       label: "Service *",
+                      name: "service",
                       options: [
                         "Select a service",
                         "Web Design",
@@ -429,6 +614,7 @@ export default function ContactSection() {
                     },
                     {
                       label: "Budget",
+                      name: "budget",
                       options: [
                         "Select budget",
                         "$1k – $5k",
@@ -441,12 +627,22 @@ export default function ContactSection() {
                       <label className="mono text-[10px] tracking-[0.3em] uppercase text-white/30 block mb-3">
                         {f.label}
                       </label>
-                      <select className="w-full bg-transparent border-b border-white/15 pb-3 text-white/60 focus:outline-none focus:text-white focus:border-white transition-colors duration-300 appearance-none cursor-pointer">
+                      <select
+                        name={f.name}
+                        value={formData[f.name as keyof typeof formData]}
+                        onChange={handleChange}
+                        className={`w-full bg-transparent border-b pb-3 text-white/60 focus:outline-none focus:text-white transition-colors duration-300 appearance-none cursor-pointer ${
+                          formErrors[f.name] ? "border-red-500" : "border-white/15 focus:border-white"
+                        }`}
+                      >
                         {f.options.map((o) => (
                           <option key={o}>{o}</option>
                         ))}
                       </select>
                       <div className="field-border absolute bottom-0 left-0 right-0 h-px bg-white" />
+                      {formErrors[f.name] && (
+                        <p className="text-red-400 text-[11px] mt-2 tracking-wide">{formErrors[f.name]}</p>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -458,10 +654,18 @@ export default function ContactSection() {
                   </label>
                   <textarea
                     rows={4}
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
                     placeholder="Tell us about your project, goals, and timeline..."
-                    className="w-full bg-transparent border-b border-white/15 pb-3 text-white focus:outline-none focus:border-white transition-colors duration-300 resize-none"
+                    className={`w-full bg-transparent border-b pb-3 text-white focus:outline-none transition-colors duration-300 resize-none ${
+                      formErrors.message ? "border-red-500" : "border-white/15 focus:border-white"
+                    }`}
                   />
                   <div className="field-border absolute bottom-0 left-0 right-0 h-px bg-white" />
+                  {formErrors.message && (
+                    <p className="text-red-400 text-[11px] mt-2 tracking-wide">{formErrors.message}</p>
+                  )}
                 </div>
 
                 {/* Submit */}
@@ -471,14 +675,24 @@ export default function ContactSection() {
                   </p>
                   <button
                     type="submit"
-                    className="submit-btn relative border border-white px-10 py-4 overflow-hidden"
+                    disabled={submitStatus === "loading"}
+                    className="submit-btn relative border border-white px-10 py-4 overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed"
                     style={{ fontFamily: "'Inter', sans-serif" }}
                   >
                     <span className="mono text-[11px] tracking-[0.3em] uppercase text-white">
-                      Send →
+                      {submitStatus === "loading" ? "Sending..." : "Send →"}
                     </span>
                   </button>
                 </div>
+                {statusMessage && (
+                  <p
+                    className={`mono text-[11px] tracking-[0.15em] mt-2 ${
+                      submitStatus === "success" ? "text-green-400" : "text-red-400"
+                    }`}
+                  >
+                    {statusMessage}
+                  </p>
+                )}
               </form>
             </div>
           </div>
