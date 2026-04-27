@@ -111,25 +111,25 @@ export default function AboutPinned() {
       ref={containerRef}
       className="bg-black text-white overflow-hidden font-sans"
     >
-      <div className="mt-16 space-y-6">
+      <div className="mt-10 md:mt-16 space-y-4 md:space-y-6">
         {sections.map((item, i) => (
           <section
             key={i}
-            className="panel h-screen flex flex-col items-center justify-center px-4 md:px-6"
+            className="panel min-h-[82vh] md:h-screen flex flex-col items-center justify-center px-4 md:px-6 py-10 md:py-0"
           >
             {/* ✅ ABOUT HEADING ONLY FIRST SECTION */}
             {i === 0 && (
-              <h2 className="about-heading text-white text-4xl md:text-7xl mb-4 tracking-widest font-bold">
+              <h2 className="about-heading text-white text-3xl md:text-7xl mb-4 tracking-widest font-bold text-center">
                 About Us
               </h2>
             )}
 
             <div className="panel-inner text-center max-w-5xl">
-              <h1 className="text-[clamp(40px,8vw,120px)] font-extrabold leading-none mb-6">
+              <h1 className="text-[clamp(30px,10vw,120px)] font-extrabold leading-[0.95] mb-5 md:mb-6">
                 {item.title}
               </h1>
 
-              <p className="text-[clamp(16px,2vw,24px)] text-zinc-400 max-w-xl mx-auto">
+              <p className="text-[clamp(14px,4.2vw,24px)] text-zinc-400 max-w-xl mx-auto leading-relaxed">
                 {item.desc}
               </p>
             </div>

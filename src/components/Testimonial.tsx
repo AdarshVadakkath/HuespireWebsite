@@ -115,14 +115,14 @@ const TestimonialCard = ({
       {/* Quote Icon (RIGHT SIDE) */}
       <div
         ref={quoteMarkRef}
-        className="absolute top-6 right-8 pointer-events-none"
+        className="absolute top-4 right-4 md:top-6 md:right-8 pointer-events-none"
       >
         <Quote
           strokeWidth={1.2}
           className="text-white/[0.06]"
           style={{
-            width: isMain ? "120px" : "90px",
-            height: isMain ? "120px" : "90px",
+            width: isMain ? "clamp(72px, 20vw, 120px)" : "clamp(60px, 16vw, 90px)",
+            height: isMain ? "clamp(72px, 20vw, 120px)" : "clamp(60px, 16vw, 90px)",
           }}
         />
       </div>
@@ -132,7 +132,7 @@ const TestimonialCard = ({
       <p
         className="relative z-10 font-light leading-relaxed text-white/80 mb-10"
         style={{
-          fontSize: isMain ? "22px" : "17px",
+          fontSize: isMain ? "clamp(17px, 4.2vw, 22px)" : "clamp(15px, 3.6vw, 17px)",
           lineHeight: isMain ? "1.65" : "1.75",
           maxWidth: isMain ? "700px" : undefined,
         }}

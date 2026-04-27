@@ -355,7 +355,7 @@ export default function ContactSection() {
 
       {/* Noise texture overlay */}
       <div
-        className="noise-overlay pointer-events-none fixed inset-0 opacity-[0.025] z-50"
+        className="noise-overlay pointer-events-none absolute inset-0 opacity-[0.025] z-0"
         aria-hidden
       />
 
@@ -382,7 +382,7 @@ export default function ContactSection() {
       </div>
 
       {/* Main content */}
-      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-16 pt-14 md:pt-20 pb-20 md:pb-32">
+      <div className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-5 md:px-8 lg:px-16 pt-14 md:pt-20 pb-20 md:pb-32">
         {/* Big heading */}
         <div className="mb-4">
           <p className="mono text-[11px] tracking-[0.4em] uppercase text-white/30 mb-6">
@@ -423,7 +423,7 @@ export default function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-12 lg:gap-20 xl:gap-32 items-start">
           {/* LEFT */}
           <div ref={leftRef}>
-            <p className="mono text-white/40 text-[13px] leading-relaxed mb-16 max-w-xs">
+            <p className="mono text-white/40 text-[13px] leading-relaxed mb-10 md:mb-16 max-w-xs">
               Have a project in mind? We turn ambitions into extraordinary
               digital realities. Reach out — we respond within 24 hours.
             </p>
@@ -445,7 +445,7 @@ export default function ContactSection() {
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="info-item border-t border-white/10 py-6 flex justify-between items-center group"
+                  className="info-item border-t border-white/10 py-5 md:py-6 flex flex-col sm:flex-row sm:justify-between sm:items-center items-start gap-2 group"
                 >
                   <span className="mono text-[11px] tracking-[0.3em] uppercase text-white/30">
                     {item.label}
@@ -477,14 +477,14 @@ export default function ContactSection() {
                 Prefer to talk?
               </p>
               <p
-                className="text-white/70 text-2xl mb-6 leading-snug"
+                className="text-white/70 text-xl md:text-2xl mb-6 leading-snug"
                 style={{ fontFamily: "'Inter', sans-serif" }}
               >
                 Book a free 30-minute
                 <br />
                 <em>strategy call.</em>
               </p>
-              <button className="group relative mono text-[12px] tracking-[0.25em] uppercase border border-white/30 px-7 py-4 overflow-hidden hover:border-white transition-colors duration-500">
+              <button className="group relative mono text-[11px] md:text-[12px] tracking-[0.2em] md:tracking-[0.25em] uppercase border border-white/30 px-5 md:px-7 py-3.5 md:py-4 overflow-hidden hover:border-white transition-colors duration-500">
                 <span className="relative z-10 text-white group-hover:text-black transition-colors duration-500">
                   Schedule Now →
                 </span>
@@ -669,14 +669,14 @@ export default function ContactSection() {
                 </div>
 
                 {/* Submit */}
-                <div className="pt-2 flex items-center justify-between gap-6">
-                  <p className="mono text-[10px] text-white/20 leading-relaxed max-w-[200px]">
+                <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-6">
+                  <p className="mono text-[10px] text-white/20 leading-relaxed max-w-[280px]">
                     By submitting you agree to our privacy policy.
                   </p>
                   <button
                     type="submit"
                     disabled={submitStatus === "loading"}
-                    className="submit-btn relative border border-white px-10 py-4 overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="submit-btn relative w-full sm:w-auto border border-white px-8 sm:px-10 py-3.5 sm:py-4 overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed"
                     style={{ fontFamily: "'Inter', sans-serif" }}
                   >
                     <span className="mono text-[11px] tracking-[0.3em] uppercase text-white">

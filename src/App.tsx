@@ -19,6 +19,34 @@ const About          = lazy(() => import("./components/About"));
 const ContactSection = lazy(() => import("./components/ContactSection"));
 const Footer         = lazy(() => import("./components/Footer"));
 
+const SERVICE_LINKS = [
+  {
+    id: "service-paid-advertising",
+    title: "Paid Advertising",
+    text: "Meta and Google ad campaigns focused on qualified leads and measurable ROAS.",
+  },
+  {
+    id: "service-automation-crm",
+    title: "Automation & CRM",
+    text: "Lead capture, nurturing, and CRM automation to close faster with less manual work.",
+  },
+  {
+    id: "service-creative-making",
+    title: "Creative Making",
+    text: "Performance-focused ad creatives and content designed to stop the scroll and convert.",
+  },
+  {
+    id: "service-graphic-design",
+    title: "Graphic Design",
+    text: "Brand systems and marketing visuals that keep your business consistent across channels.",
+  },
+  {
+    id: "service-web-development",
+    title: "Web Development",
+    text: "Fast, mobile-first websites and landing pages built for SEO and conversion.",
+  },
+] as const;
+
 export default function App() {
   const BENTO_Y_OFFSET = 0;
   const LASER_Y_OFFSET = 50;
@@ -313,6 +341,30 @@ export default function App() {
           </div>
 
           <Suspense fallback={null}><ScrollPinSection /></Suspense>
+          <section
+            id="services-overview"
+            className="px-5 md:px-14 lg:px-24 max-w-[1200px] mx-auto mt-12 md:mt-20"
+            aria-label="Service links"
+          >
+            <h2 className="text-2xl md:text-3xl font-semibold mb-3">Our Services</h2>
+            <p className="text-white/70 max-w-3xl mb-8">
+              Explore each service area and jump directly to the one that matches your growth goal.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {SERVICE_LINKS.map((service) => (
+                <a
+                  key={service.id}
+                  id={service.id}
+                  href="#services"
+                  className="rounded-xl border border-white/10 bg-white/[0.03] p-4 hover:bg-white/[0.06] transition-colors"
+                >
+                  <h3 className="text-base md:text-lg font-medium mb-1">{service.title}</h3>
+                  <p className="text-sm text-white/65 leading-relaxed">{service.text}</p>
+                </a>
+              ))}
+            </div>
+          </section>
+
           <div id="services"><Suspense fallback={null}><ServiceSection /></Suspense></div>
           <Suspense fallback={null}><Testimonials /></Suspense>
           <Suspense fallback={null}><ProcessSection /></Suspense>

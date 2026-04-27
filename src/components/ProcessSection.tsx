@@ -473,7 +473,7 @@ const ProcessSection: React.FC = () => {
           {/* Mobile card display */}
           <div className="block lg:hidden w-full flex justify-center">
             <CardSwap
-              width={320}
+              width={"min(92vw, 320px)"}
               height={300}
               cardDistance={40}
               verticalDistance={40}

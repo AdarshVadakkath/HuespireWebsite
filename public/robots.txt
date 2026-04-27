@@ -11,4 +11,3 @@ Sitemap: https://huespire.com/sitemap.xml
 
 # Block common crawl-wasting paths
 Disallow: /api/
-Disallow: /*.json$

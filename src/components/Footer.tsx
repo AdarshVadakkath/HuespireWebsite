@@ -5,10 +5,18 @@ function scrollTo(id: string) {
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+const SERVICE_SITELINKS = [
+  { label: "Paid Advertising", id: "service-paid-advertising" },
+  { label: "Automation & CRM", id: "service-automation-crm" },
+  { label: "Creative Making", id: "service-creative-making" },
+  { label: "Graphic Design", id: "service-graphic-design" },
+  { label: "Web Development", id: "service-web-development" },
+] as const;
+
 const Footer: React.FC = () => {
   return (
     <footer
-      className="bg-black text-white relative pt-16 pb-56 overflow-x-hidden"
+      className="bg-black text-white relative pt-16 pb-36 md:pb-56 overflow-x-hidden"
       style={{ fontFamily: "'DM Sans', 'Helvetica Neue', sans-serif" }}
     >
       {/* Top border */}
@@ -56,12 +64,37 @@ const Footer: React.FC = () => {
                 { label: "Contact", id: "contact" },
               ].map((item) => (
                 <li key={item.label}>
-                  <button
-                    onClick={() => scrollTo(item.id)}
-                    className="text-sm tracking-wide text-white/60 hover:text-white transition-colors duration-200 bg-transparent border-none p-0 cursor-pointer"
+                  <a
+                    href={`#${item.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollTo(item.id);
+                    }}
+                    className="text-sm tracking-wide text-white/60 hover:text-white transition-colors duration-200"
+                    style={{ textDecoration: "none" }}
                   >
                     {item.label}
-                  </button>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Services */}
+          <div className="min-w-[200px]">
+            <h4 className="text-white text-[0.95rem] font-semibold mb-5 tracking-wide">
+              Services
+            </h4>
+            <ul className="list-none p-0 m-0 flex flex-col gap-3">
+              {SERVICE_SITELINKS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={`#${item.id}`}
+                    className="text-sm tracking-wide text-white/60 hover:text-white transition-colors duration-200"
+                    style={{ textDecoration: "none" }}
+                  >
+                    {item.label}
+                  </a>
                 </li>
               ))}
             </ul>
