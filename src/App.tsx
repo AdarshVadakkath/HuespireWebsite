@@ -1,51 +1,23 @@
 import { useState, lazy, Suspense } from "react";
 
 // ── Above-fold: eager load (critical for LCP & FID) ──
-import Navbar    from "./components/Navbar";
-import Cursor    from "./components/Cursor";
-import Intro     from "./components/Intro";
-import useLenis  from "./hooks/useLenis";
-import bg        from "./assets/bg4.mp4";
+import Navbar from "./components/Navbar";
+import Cursor from "./components/Cursor";
+import Intro from "./components/Intro";
+import useLenis from "./hooks/useLenis";
+import bg from "./assets/bg4.mp4";
 
 // ── Below-fold: lazy load (improves TTI & bundle size) ──
-const TextSection    = lazy(() => import("./components/Textsection"));
-const LaserFlow      = lazy(() => import("./components/LaserFlow"));
-const MagicBento     = lazy(() => import("./components/MagicBento"));
+const TextSection = lazy(() => import("./components/Textsection"));
+const LaserFlow = lazy(() => import("./components/LaserFlow"));
+const MagicBento = lazy(() => import("./components/MagicBento"));
 const ScrollPinSection = lazy(() => import("./components/Scrollpinsection"));
 const ServiceSection = lazy(() => import("./components/ServiceSection"));
-const Testimonials   = lazy(() => import("./components/Testimonial"));
+const Testimonials = lazy(() => import("./components/Testimonial"));
 const ProcessSection = lazy(() => import("./components/ProcessSection"));
-const About          = lazy(() => import("./components/About"));
+const About = lazy(() => import("./components/About"));
 const ContactSection = lazy(() => import("./components/ContactSection"));
-const Footer         = lazy(() => import("./components/Footer"));
-
-const SERVICE_LINKS = [
-  {
-    id: "service-paid-advertising",
-    title: "Paid Advertising",
-    text: "Meta and Google ad campaigns focused on qualified leads and measurable ROAS.",
-  },
-  {
-    id: "service-automation-crm",
-    title: "Automation & CRM",
-    text: "Lead capture, nurturing, and CRM automation to close faster with less manual work.",
-  },
-  {
-    id: "service-creative-making",
-    title: "Creative Making",
-    text: "Performance-focused ad creatives and content designed to stop the scroll and convert.",
-  },
-  {
-    id: "service-graphic-design",
-    title: "Graphic Design",
-    text: "Brand systems and marketing visuals that keep your business consistent across channels.",
-  },
-  {
-    id: "service-web-development",
-    title: "Web Development",
-    text: "Fast, mobile-first websites and landing pages built for SEO and conversion.",
-  },
-] as const;
+const Footer = lazy(() => import("./components/Footer"));
 
 export default function App() {
   const BENTO_Y_OFFSET = 0;
@@ -128,7 +100,10 @@ export default function App() {
 
           <main className="relative w-full space-y-32 md:space-y-80">
             {/* ─── HERO ─── */}
-            <section id="home" className="relative w-full min-h-screen flex items-center overflow-hidden bg-black">
+            <section
+              id="home"
+              className="relative w-full min-h-screen flex items-center overflow-hidden bg-black"
+            >
               {/* ── VIDEO BG ── */}
               <video
                 autoPlay
@@ -216,7 +191,9 @@ export default function App() {
                     fontSize: "clamp(3.4rem, 7.5vw, 5.8rem)",
                   }}
                 >
-                  <span style={{ color: "#fff" }}>YOUR WEBSITE LOOKS GREAT…</span>
+                  <span style={{ color: "#fff" }}>
+                    YOUR WEBSITE LOOKS GREAT…
+                  </span>
                   <br />
                   <span
                     style={{
@@ -281,18 +258,31 @@ export default function App() {
                   style={{ fontFamily: "'Inter', sans-serif" }}
                 >
                   <button
-                    onClick={() => { const el = document.getElementById("contact"); if (el) el.scrollIntoView({ behavior: "smooth" }); }}
+                    onClick={() => {
+                      const el = document.getElementById("contact");
+                      if (el) el.scrollIntoView({ behavior: "smooth" });
+                    }}
                     className="hero-cta-primary h-[46px] px-7 rounded-full text-white text-[13px] font-semibold tracking-wide flex items-center gap-2"
                   >
                     Book a Free Strategy Call
-                    <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="white" strokeWidth="1.8">
+                    <svg
+                      width="11"
+                      height="11"
+                      viewBox="0 0 11 11"
+                      fill="none"
+                      stroke="white"
+                      strokeWidth="1.8"
+                    >
                       <line x1="1" y1="10" x2="10" y2="1" />
                       <polyline points="4,1 10,1 10,7" />
                     </svg>
                   </button>
 
                   <button
-                    onClick={() => { const el = document.getElementById("services"); if (el) el.scrollIntoView({ behavior: "smooth" }); }}
+                    onClick={() => {
+                      const el = document.getElementById("services");
+                      if (el) el.scrollIntoView({ behavior: "smooth" });
+                    }}
                     className="hero-cta-secondary h-[46px] px-7 rounded-full text-white text-[13px] font-medium tracking-wide"
                   >
                     See Our Work
@@ -340,37 +330,34 @@ export default function App() {
             </div>
           </div>
 
-          <Suspense fallback={null}><ScrollPinSection /></Suspense>
-          <section
-            id="services-overview"
-            className="px-5 md:px-14 lg:px-24 max-w-[1200px] mx-auto mt-12 md:mt-20"
-            aria-label="Service links"
-          >
-            <h2 className="text-2xl md:text-3xl font-semibold mb-3">Our Services</h2>
-            <p className="text-white/70 max-w-3xl mb-8">
-              Explore each service area and jump directly to the one that matches your growth goal.
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {SERVICE_LINKS.map((service) => (
-                <a
-                  key={service.id}
-                  id={service.id}
-                  href="#services"
-                  className="rounded-xl border border-white/10 bg-white/[0.03] p-4 hover:bg-white/[0.06] transition-colors"
-                >
-                  <h3 className="text-base md:text-lg font-medium mb-1">{service.title}</h3>
-                  <p className="text-sm text-white/65 leading-relaxed">{service.text}</p>
-                </a>
-              ))}
-            </div>
-          </section>
+          <Suspense fallback={null}>
+            <ScrollPinSection />
+          </Suspense>
 
-          <div id="services"><Suspense fallback={null}><ServiceSection /></Suspense></div>
-          <Suspense fallback={null}><Testimonials /></Suspense>
-          <Suspense fallback={null}><ProcessSection /></Suspense>
-          <div id="about"><Suspense fallback={null}><About /></Suspense></div>
-          <div id="contact"><Suspense fallback={null}><ContactSection /></Suspense></div>
-          <Suspense fallback={null}><Footer /></Suspense>
+          <div id="services">
+            <Suspense fallback={null}>
+              <ServiceSection />
+            </Suspense>
+          </div>
+          <Suspense fallback={null}>
+            <Testimonials />
+          </Suspense>
+          <Suspense fallback={null}>
+            <ProcessSection />
+          </Suspense>
+          <div id="about">
+            <Suspense fallback={null}>
+              <About />
+            </Suspense>
+          </div>
+          <div id="contact">
+            <Suspense fallback={null}>
+              <ContactSection />
+            </Suspense>
+          </div>
+          <Suspense fallback={null}>
+            <Footer />
+          </Suspense>
         </div>
       )}
     </>

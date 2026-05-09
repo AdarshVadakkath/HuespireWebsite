@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import logo from "../../public/logo.png";
+
+const logo = "/logo.png";
 
 const NAV_ITEMS = [
   { label: "Home",         id: "home" },

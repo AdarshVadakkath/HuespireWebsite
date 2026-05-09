@@ -67,11 +67,17 @@ export default function ContactSection() {
     budget: "Select budget",
     message: "",
   });
-  const [submitStatus, setSubmitStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [submitStatus, setSubmitStatus] = useState<
+    "idle" | "loading" | "success" | "error"
+  >("idle");
   const [statusMessage, setStatusMessage] = useState("");
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
+  ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
     // Clear error for this field on edit
@@ -96,7 +102,10 @@ export default function ContactSection() {
       errors.email = "Please enter a valid email address.";
     }
 
-    if (formData.phone.trim() && !/^[\d\s()-]{6,15}$/.test(formData.phone.trim())) {
+    if (
+      formData.phone.trim() &&
+      !/^[\d\s()-]{6,15}$/.test(formData.phone.trim())
+    ) {
       errors.phone = "Please enter a valid phone number.";
     }
 
@@ -124,7 +133,9 @@ export default function ContactSection() {
       // Combine countryCode + phone for the backend
       const payload = {
         ...formData,
-        phone: formData.phone.trim() ? `${formData.countryCode} ${formData.phone.trim()}` : "",
+        phone: formData.phone.trim()
+          ? `${formData.countryCode} ${formData.phone.trim()}`
+          : "",
       };
 
       const res = await fetch("/api/contact", {
@@ -138,7 +149,16 @@ export default function ContactSection() {
       if (res.ok && data.success) {
         setSubmitStatus("success");
         setStatusMessage(data.message || "Message sent successfully!");
-        setFormData({ name: "", email: "", company: "", countryCode: "+91", phone: "", service: "Select a service", budget: "Select budget", message: "" });
+        setFormData({
+          name: "",
+          email: "",
+          company: "",
+          countryCode: "+91",
+          phone: "",
+          service: "Select a service",
+          budget: "Select budget",
+          message: "",
+        });
         setFormErrors({});
       } else {
         setSubmitStatus("error");
@@ -438,8 +458,8 @@ export default function ContactSection() {
                 },
                 {
                   label: "Phone",
-                  value: "+1 (234) 567-890",
-                  href: "tel:+1234567890",
+                  value: "+91 9742010874",
+                  href: "tel:+91 9742010874",
                 },
                 { label: "Location", value: "Global — Remote", href: null },
               ].map((item) => (
@@ -535,12 +555,16 @@ export default function ContactSection() {
                         onChange={handleChange}
                         placeholder={f.placeholder}
                         className={`w-full bg-transparent border-b pb-3 text-white focus:outline-none transition-colors duration-300 ${
-                          formErrors[f.name] ? "border-red-500" : "border-white/15 focus:border-white"
+                          formErrors[f.name]
+                            ? "border-red-500"
+                            : "border-white/15 focus:border-white"
                         }`}
                       />
                       <div className="field-border absolute bottom-0 left-0 right-0 h-px bg-white" />
                       {formErrors[f.name] && (
-                        <p className="text-red-400 text-[11px] mt-2 tracking-wide">{formErrors[f.name]}</p>
+                        <p className="text-red-400 text-[11px] mt-2 tracking-wide">
+                          {formErrors[f.name]}
+                        </p>
                       )}
                     </div>
                   ))}
@@ -575,7 +599,11 @@ export default function ContactSection() {
                         style={{ width: "90px", fontSize: "13px" }}
                       >
                         {countryCodes.map((c) => (
-                          <option key={c.code + c.country} value={c.code} style={{ background: "#111" }}>
+                          <option
+                            key={c.code + c.country}
+                            value={c.code}
+                            style={{ background: "#111" }}
+                          >
                             {c.flag} {c.code}
                           </option>
                         ))}
@@ -587,13 +615,17 @@ export default function ContactSection() {
                         onChange={handleChange}
                         placeholder="98765 43210"
                         className={`flex-1 bg-transparent border-b pb-3 text-white focus:outline-none transition-colors duration-300 ${
-                          formErrors.phone ? "border-red-500" : "border-white/15 focus:border-white"
+                          formErrors.phone
+                            ? "border-red-500"
+                            : "border-white/15 focus:border-white"
                         }`}
                       />
                     </div>
                     <div className="field-border absolute bottom-0 left-0 right-0 h-px bg-white" />
                     {formErrors.phone && (
-                      <p className="text-red-400 text-[11px] mt-2 tracking-wide">{formErrors.phone}</p>
+                      <p className="text-red-400 text-[11px] mt-2 tracking-wide">
+                        {formErrors.phone}
+                      </p>
                     )}
                   </div>
                 </div>
@@ -632,7 +664,9 @@ export default function ContactSection() {
                         value={formData[f.name as keyof typeof formData]}
                         onChange={handleChange}
                         className={`w-full bg-transparent border-b pb-3 text-white/60 focus:outline-none focus:text-white transition-colors duration-300 appearance-none cursor-pointer ${
-                          formErrors[f.name] ? "border-red-500" : "border-white/15 focus:border-white"
+                          formErrors[f.name]
+                            ? "border-red-500"
+                            : "border-white/15 focus:border-white"
                         }`}
                       >
                         {f.options.map((o) => (
@@ -641,7 +675,9 @@ export default function ContactSection() {
                       </select>
                       <div className="field-border absolute bottom-0 left-0 right-0 h-px bg-white" />
                       {formErrors[f.name] && (
-                        <p className="text-red-400 text-[11px] mt-2 tracking-wide">{formErrors[f.name]}</p>
+                        <p className="text-red-400 text-[11px] mt-2 tracking-wide">
+                          {formErrors[f.name]}
+                        </p>
                       )}
                     </div>
                   ))}
@@ -659,12 +695,16 @@ export default function ContactSection() {
                     onChange={handleChange}
                     placeholder="Tell us about your project, goals, and timeline..."
                     className={`w-full bg-transparent border-b pb-3 text-white focus:outline-none transition-colors duration-300 resize-none ${
-                      formErrors.message ? "border-red-500" : "border-white/15 focus:border-white"
+                      formErrors.message
+                        ? "border-red-500"
+                        : "border-white/15 focus:border-white"
                     }`}
                   />
                   <div className="field-border absolute bottom-0 left-0 right-0 h-px bg-white" />
                   {formErrors.message && (
-                    <p className="text-red-400 text-[11px] mt-2 tracking-wide">{formErrors.message}</p>
+                    <p className="text-red-400 text-[11px] mt-2 tracking-wide">
+                      {formErrors.message}
+                    </p>
                   )}
                 </div>
 
@@ -687,7 +727,9 @@ export default function ContactSection() {
                 {statusMessage && (
                   <p
                     className={`mono text-[11px] tracking-[0.15em] mt-2 ${
-                      submitStatus === "success" ? "text-green-400" : "text-red-400"
+                      submitStatus === "success"
+                        ? "text-green-400"
+                        : "text-red-400"
                     }`}
                   >
                     {statusMessage}
