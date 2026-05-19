@@ -29,6 +29,8 @@ export default function AboutPinned() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const isMobile = window.innerWidth < 768;
+
     const ctx = gsap.context(() => {
       const panels = gsap.utils.toArray<HTMLElement>(".panel");
 
@@ -43,7 +45,7 @@ export default function AboutPinned() {
         const fakeScrollRatio =
           difference > 0 ? difference / (difference + windowHeight) : 0;
 
-        if (fakeScrollRatio) {
+        if (!isMobile && fakeScrollRatio) {
           panel.style.marginBottom = panelHeight * fakeScrollRatio + "px";
         }
 
@@ -51,11 +53,17 @@ export default function AboutPinned() {
           scrollTrigger: {
             trigger: panel,
             start: "bottom bottom",
-            end: () =>
-              fakeScrollRatio ? `+=${inner.offsetHeight}` : "bottom top",
+            end: () => {
+              if (isMobile) {
+                // Mobile: give enough scroll distance so the panel fully fades
+                // before the next one arrives — prevents overlap
+                return `+=${windowHeight * 0.8}`;
+              }
+              return fakeScrollRatio ? `+=${inner.offsetHeight}` : "bottom top";
+            },
             scrub: true,
             pin: true,
-            pinSpacing: false,
+            pinSpacing: isMobile, // mobile: true (creates scroll room), desktop: false (original)
           },
         });
 
@@ -145,13 +153,14 @@ export default function AboutPinned() {
           </h2>
 
           <p className="text-[clamp(16px,2vw,24px)] text-zinc-400 mb-8 max-w-3xl mx-auto">
-            Let's build something that actually brings you customers — not just compliments.
+            Let's build something that actually brings you customers — not just
+            compliments.
           </p>
 
           <button className="bg-white text-black px-8 py-4 rounded-full font-bold text-[15px] hover:scale-105 transition">
             Book a Free Strategy Call
           </button>
-          
+
           <p className="text-zinc-500 mt-6 text-sm font-medium tracking-wide">
             No pressure. Just real growth talk.
           </p>
